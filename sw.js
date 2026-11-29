@@ -6,7 +6,7 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026112702';
+var VERSION = 'ppc-2026112801';
 var PRECACHE = [
   '/',
   '/guides/index.html',
@@ -131,7 +131,16 @@ var PRECACHE = [
   '/assets/img/card-vitamin-d-160.webp',
   '/assets/img/card-iron-160.webp',
   '/assets/img/card-adhd-160.webp',
-  '/assets/img/card-sago-160.webp'
+  '/assets/img/card-sago-160.webp',
+  '/blog/',
+  '/blog/index.html',
+  '/blog/antifreeze-poisoning-dogs-cats/',
+  '/blog/antifreeze-poisoning-dogs-cats/index.html',
+  '/assets/img/blog-antifreeze-hours-600.webp',
+  '/assets/img/blog-antifreeze-hours-1200.webp',
+  '/assets/img/blog-antifreeze-hours-og.jpg',
+  '/assets/img/blog-antifreeze-timeline-600.webp',
+  '/assets/img/blog-antifreeze-timeline-1200.webp'
 ];
 // /embed/ is intentionally not precached. Embed documents stay network-only below
 // so a saved copy cannot hide a calculator threshold fix.
