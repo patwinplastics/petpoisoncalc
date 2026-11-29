@@ -35,12 +35,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    if ($('doseMgKg')) { $('doseMgKg').textContent = dose1; }
+    if ($('doseMgKg')) { $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line'; }
     if ($('doseTotal')) { $('doseTotal').textContent = dose2; }
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -79,10 +88,10 @@
       detail: 'Based on what you entered, this is at or above the vitamin D dose linked to dangerous calcium levels, your pet is a cat, or the product is a high-potency cream or rodent bait. Call animal poison control or an emergency vet now. Bring the bottle or tube.',
       actions: [ACT_ASPCA, ACT_PPH, ER_ACT] },
     urgent: { label: 'Urgent: contact a professional now', headline: 'This amount is in the range where dogs have shown signs.',
-      detail: 'The estimated dose is at or above 0.1 mg per kg (4,000 IU per kg), the lowest dose linked to signs. A vet may recommend making your dog vomit and checking calcium over the next few days. Call poison control or your vet now.',
+      detail: 'The estimated dose is at or above 0.1 mg per kg (4,000 IU per kg), or about 0.045 mg (1,800 IU) per lb, the lowest dose linked to signs. A vet may recommend making your dog vomit and checking calcium over the next few days. Call poison control or your vet now.',
       actions: [ACT_ASPCA, ACT_PPH, VET_ACT] },
     caution: { label: 'Contact a professional now', headline: 'This estimate is below doses linked to signs, but professional guidance is still recommended.',
-      detail: 'The estimated dose is under 0.1 mg per kg. Labels, counts, and individual dogs vary. Call poison control or your vet to confirm, and watch for vomiting, not eating, or extra thirst over the next 2 to 3 days.',
+      detail: 'The estimated dose is under 0.1 mg per kg (about 0.045 mg per lb). Labels, counts, and individual dogs vary. Call poison control or your vet to confirm, and watch for vomiting, not eating, or extra thirst over the next 2 to 3 days.',
       actions: [ACT_ASPCA, ACT_PPH, WATCH_ACT] }
   };
   $('calcForm').addEventListener('submit', function (e) {

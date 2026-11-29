@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
+
   // Theme toggle lives in /assets/shell.js (loaded on every page).
   if (!document.getElementById('calcForm')) { return; }
 
@@ -221,9 +231,9 @@
     }
     resultDetail.innerHTML = detail;
 
-    doseGramsPerKg.textContent = calc.doseGPerKg.toFixed(2) + ' g/kg';
+    doseGramsPerKg.textContent = withLb(calc.doseGPerKg.toFixed(2) + ' g/kg'); doseGramsPerKg.style.whiteSpace = 'pre-line';
     var unitLabel = calc.fruitType === 'grape' ? 'grape' : 'raisin';
-    doseTartaric.textContent = calc.unitsPerKg.toFixed(2) + ' ' + unitLabel + (calc.unitsPerKg === 1 ? '' : 's') + '/kg';
+    doseTartaric.textContent = withLb(calc.unitsPerKg.toFixed(2) + ' ' + unitLabel + (calc.unitsPerKg === 1 ? '' : 's') + '/kg'); doseTartaric.style.whiteSpace = 'pre-line';
 
     actionBlock.innerHTML = '';
     copy.actions.forEach(function (action) {

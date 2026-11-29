@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -87,14 +96,14 @@
 
   function copyFor(sp, mgKg) {
     if (sp === 'cat') {
-      if (mgKg >= CAT_LD50_LOW) return { h: 'This estimated dose is in the lethal range reported for cats.', d: 'The estimate is at or above 0.4 mg/kg, the lowest reported LD50 for cats (the dose that killed half the animals studied). Cats are the most sensitive pets to bromethalin and usually develop weakness and paralysis over 1 to 5 days. ' + NO_ANTIDOTE };
-      if (mgKg >= CAT_TOXIC) return { h: 'This estimated dose is at or above the toxic dose for cats.', d: 'The estimate is at or above 0.04 mg/kg, the toxic dose for cats (one tenth of the lowest reported LD50). Cats usually develop weakness and paralysis over 1 to 5 days, regardless of dose. ' + NO_ANTIDOTE };
-      return { h: 'This estimate is below the published toxic dose for cats, but bromethalin is never considered safe.', d: 'The estimate is under 0.04 mg/kg. Cats are very sensitive, bait amounts are hard to judge, and the margin of safety is narrow. Call poison control or an emergency vet now to decide whether your cat should be treated. ' + NO_ANTIDOTE };
+      if (mgKg >= CAT_LD50_LOW) return { h: 'This estimated dose is in the lethal range reported for cats.', d: 'The estimate is at or above 0.4 mg/kg (about 0.18 mg per lb), the lowest reported LD50 for cats (the dose that killed half the animals studied). Cats are the most sensitive pets to bromethalin and usually develop weakness and paralysis over 1 to 5 days. ' + NO_ANTIDOTE };
+      if (mgKg >= CAT_TOXIC) return { h: 'This estimated dose is at or above the toxic dose for cats.', d: 'The estimate is at or above 0.04 mg/kg (about 0.018 mg per lb), the toxic dose for cats (one tenth of the lowest reported LD50). Cats usually develop weakness and paralysis over 1 to 5 days, regardless of dose. ' + NO_ANTIDOTE };
+      return { h: 'This estimate is below the published toxic dose for cats, but bromethalin is never considered safe.', d: 'The estimate is under 0.04 mg/kg (about 0.018 mg per lb). Cats are very sensitive, bait amounts are hard to judge, and the margin of safety is narrow. Call poison control or an emergency vet now to decide whether your cat should be treated. ' + NO_ANTIDOTE };
     }
-    if (mgKg >= DOG_LD50_AVG) return { h: 'This estimated dose is in the lethal range reported for dogs.', d: 'The estimate is at or above about 3.54 mg/kg, the average reported LD50 for dogs. Doses this high may cause tremors, seizures, and high body temperature within 4 to 36 hours. ' + NO_ANTIDOTE };
-    if (mgKg >= DOG_LD50_LOW) return { h: 'This estimated dose is in the lethal range reported for dogs.', d: 'The estimate is at or above 2.38 mg/kg, the lowest reported LD50 for dogs (the dose that killed half the animals studied). Severe weakness, paralysis, or seizures are possible. ' + NO_ANTIDOTE };
-    if (mgKg >= DOG_TOXIC) return { h: 'This estimated dose is at or above the toxic dose for dogs.', d: 'The estimate is at or above about 0.24 mg/kg, the toxic dose for dogs (one tenth of the lowest reported LD50). Doses below the LD50 can still cause weakness, wobbliness, and paralysis 1 to 5 days later. ' + NO_ANTIDOTE };
-    return { h: 'This estimate is below the published toxic dose for dogs, but bromethalin is never considered safe.', d: 'The estimate is under about 0.24 mg/kg. Individual dogs vary, bait amounts are hard to judge, and severe cases have been reported below published doses. Call poison control or your vet now to decide whether your dog should be treated. ' + NO_ANTIDOTE };
+    if (mgKg >= DOG_LD50_AVG) return { h: 'This estimated dose is in the lethal range reported for dogs.', d: 'The estimate is at or above about 3.54 mg/kg (about 1.6 mg per lb), the average reported LD50 for dogs. Doses this high may cause tremors, seizures, and high body temperature within 4 to 36 hours. ' + NO_ANTIDOTE };
+    if (mgKg >= DOG_LD50_LOW) return { h: 'This estimated dose is in the lethal range reported for dogs.', d: 'The estimate is at or above 2.38 mg/kg (about 1.1 mg per lb), the lowest reported LD50 for dogs (the dose that killed half the animals studied). Severe weakness, paralysis, or seizures are possible. ' + NO_ANTIDOTE };
+    if (mgKg >= DOG_TOXIC) return { h: 'This estimated dose is at or above the toxic dose for dogs.', d: 'The estimate is at or above about 0.24 mg/kg (about 0.11 mg per lb), the toxic dose for dogs (one tenth of the lowest reported LD50). Doses below the LD50 can still cause weakness, wobbliness, and paralysis 1 to 5 days later. ' + NO_ANTIDOTE };
+    return { h: 'This estimate is below the published toxic dose for dogs, but bromethalin is never considered safe.', d: 'The estimate is under about 0.24 mg/kg (about 0.11 mg per lb). Individual dogs vary, bait amounts are hard to judge, and severe cases have been reported below published doses. Call poison control or your vet now to decide whether your dog should be treated. ' + NO_ANTIDOTE };
   }
 
   $('calcForm').addEventListener('submit', function (e) {

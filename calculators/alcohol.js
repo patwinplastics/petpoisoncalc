@@ -35,12 +35,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    if ($('doseMgKg')) { $('doseMgKg').textContent = dose1; }
+    if ($('doseMgKg')) { $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line'; }
     if ($('doseTotal')) { $('doseTotal').textContent = dose2; }
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -80,7 +89,7 @@
       detail: 'Based on what you entered, this is a dangerous amount of alcohol for your pet\'s size, your pet is a cat, or your pet is already showing signs. Call animal poison control or an emergency vet now and keep your pet warm on the way.',
       actions: [ACT_ASPCA, ACT_PPH, ER_ACT] },
     urgent: { label: 'Urgent: contact a professional now', headline: 'Call poison control or your vet now, even if your pet seems fine.',
-      detail: 'The estimated dose is under the 1 g/kg level that left a dog stuporous in a published case, but no safe amount has been established and pets can get worse over the next few hours. Watch for wobbliness, sleepiness, vomiting, or a cold body.',
+      detail: 'The estimated dose is under the 1 g/kg (about 0.45 g per lb) level that left a dog stuporous in a published case, but no safe amount has been established and pets can get worse over the next few hours. Watch for wobbliness, sleepiness, vomiting, or a cold body.',
       actions: [ACT_ASPCA, ACT_PPH, VET_ACT] }
   };
   $('calcForm').addEventListener('submit', function (e) {

@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -125,7 +134,7 @@
     var mld = MLD_ML_KG[species];
     var extra = winText;
     if (mlKg >= mld) {
-      extra += ' The minimum lethal dose is ' + mld + ' mL/kg for ' + (species === 'cat' ? 'cats' : 'dogs') + ' (Merck Veterinary Manual).';
+      extra += ' The minimum lethal dose is ' + mld + ' mL/kg (about ' + Number((mld * 0.453592).toPrecision(2)) + ' mL per lb) for ' + (species === 'cat' ? 'cats' : 'dogs') + ' (Merck Veterinary Manual).';
     }
     render('emergency', mlKg >= mld ? COPY.lethal : COPY.below, extra, (mlKg < 10 ? mlKg.toFixed(2) : mlKg.toFixed(1)) + ' mL/kg', (egMl < 10 ? egMl.toFixed(1) : Math.round(egMl)) + ' mL');
   });

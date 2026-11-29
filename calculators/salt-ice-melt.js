@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -112,13 +121,13 @@
     lethal: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range reported as potentially lethal for dogs.',
-      detail: 'The estimate is at or above 4 g of salt per kg of body weight, the acute lethal dose reported for dogs. Too much sodium pulls water out of the brain and can cause tremors, seizures, and death. Go to an emergency vet now and call poison control on the way.',
+      detail: 'The estimate is at or above 4 g of salt per kg of body weight (about 1.8 g per lb), the acute lethal dose reported for dogs. Too much sodium pulls water out of the brain and can cause tremors, seizures, and death. Go to an emergency vet now and call poison control on the way.',
       actions: ER_ACTIONS
     },
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where salt poisoning signs are reported in dogs.',
-      detail: 'The estimate is at or above 2 g of salt per kg of body weight, where vomiting, wobbliness, tremors, and seizures can start. Salt poisoning needs blood tests and a slow, careful fluid plan in the hospital. Call animal poison control or an emergency vet now.',
+      detail: 'The estimate is at or above 2 g of salt per kg of body weight (about 0.91 g per lb), where vomiting, wobbliness, tremors, and seizures can start. Salt poisoning needs blood tests and a slow, careful fluid plan in the hospital. Call animal poison control or an emergency vet now.',
       actions: ER_ACTIONS
     },
     noDose: {
@@ -142,7 +151,7 @@
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is below the lowest dose where salt poisoning signs are reported in dogs, but it still needs a call.',
-      detail: 'The estimate is under 2 g of salt per kg. Smaller amounts often cause vomiting and diarrhea, the amount eaten is easy to underestimate, and ASPCA says even a small amount of salt dough could be dangerous. Call poison control or your vet now, make sure fresh water is available, and watch for vomiting, heavy thirst, wobbliness, or shaking.',
+      detail: 'The estimate is under 2 g of salt per kg (about 0.91 g per lb). Smaller amounts often cause vomiting and diarrhea, the amount eaten is easy to underestimate, and ASPCA says even a small amount of salt dough could be dangerous. Call poison control or your vet now, make sure fresh water is available, and watch for vomiting, heavy thirst, wobbliness, or shaking.',
       actions: URGENT_ACTIONS
     }
   };
@@ -179,7 +188,7 @@
       key = 'urgent';
     }
     if (key !== 'lethal' && species === 'dog' && gKg >= DOG_LETHAL_G_KG) {
-      extra = 'This estimate is at or above 4 g/kg, reported as the acute lethal dose in dogs. Go to an emergency vet now.';
+      extra = 'This estimate is at or above 4 g/kg (about 1.8 g per lb), reported as the acute lethal dose in dogs. Go to an emergency vet now.';
     }
     if (product === 'dough') {
       extra += (extra ? ' ' : '') + 'Dried ornaments hold more salt per spoonful than fresh dough, so the real dose may be higher than this estimate.';

@@ -35,12 +35,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    if ($('doseMgKg')) { $('doseMgKg').textContent = dose1; }
+    if ($('doseMgKg')) { $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line'; }
     if ($('doseTotal')) { $('doseTotal').textContent = dose2; }
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -77,19 +86,19 @@
     emergency: {
       label: 'Emergency: act now',
       headline: 'This exposure needs immediate veterinary care.',
-      detail: 'Based on what you entered, this is a large dose of macadamia nuts for your dog\'s size (at or above the 20 g/kg dose that caused marked weakness in a study), or the product contains xylitol. Call animal poison control or an emergency vet now.',
+      detail: 'Based on what you entered, this is a large dose of macadamia nuts for your dog\'s size (at or above the 20 g/kg (about 9.1 g per lb) dose that caused marked weakness in a study), or the product contains xylitol. Call animal poison control or an emergency vet now.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Head to the nearest emergency vet', sub: 'Bring the packaging' }]
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This amount is in the range where dogs have developed weakness and vomiting.',
-      detail: 'The estimated dose is at or above 0.7 g per kg, the lowest dose linked to signs in published reports, or the nuts were chocolate-covered or in baked goods. A vet may recommend inducing vomiting if the nuts were eaten recently. Call poison control or your veterinarian now.',
+      detail: 'The estimated dose is at or above 0.7 g per kg (about 0.32 g per lb), the lowest dose linked to signs in published reports, or the nuts were chocolate-covered or in baked goods. A vet may recommend inducing vomiting if the nuts were eaten recently. Call poison control or your veterinarian now.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' }]
     },
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated amount is below doses linked to signs, but professional guidance is still recommended.',
-      detail: 'The estimated dose is under 0.7 g per kg. Published data is limited and individual dogs vary. Call poison control or your vet to confirm, and watch for weakness in the back legs, vomiting, tremors, or fever over the next 12 hours.',
+      detail: 'The estimated dose is under 0.7 g per kg (about 0.32 g per lb). Published data is limited and individual dogs vary. Call poison control or your vet to confirm, and watch for weakness in the back legs, vomiting, tremors, or fever over the next 12 hours.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Monitor closely for 12 to 48 hours', sub: 'Weakness, wobbliness, vomiting, or fever warrant a vet visit' }]
     }
   };

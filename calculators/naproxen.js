@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -82,19 +91,19 @@
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range linked to kidney injury in dogs.',
-      detail: 'The estimated dose is at or above 10 mg per kg body weight, where ASPCA Animal Poison Control data show kidney injury is possible, in addition to stomach bleeding and ulcers. Naproxen stays in a dog\'s body for days. Do not wait for symptoms. Call animal poison control or an emergency vet immediately and plan to have your dog seen in person right away.',
+      detail: 'The estimated dose is at or above 10 mg per kg body weight (about 4.5 mg per lb), where ASPCA Animal Poison Control data show kidney injury is possible, in addition to stomach bleeding and ulcers. Naproxen stays in a dog\'s body for days. Do not wait for symptoms. Call animal poison control or an emergency vet immediately and plan to have your dog seen in person right away.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Head to the nearest emergency vet', sub: 'Bring the pill bottle so the vet can confirm strength and count' }]
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is in the range linked to stomach ulcers.',
-      detail: 'The estimated dose is at or above 5 mg per kg body weight, where ASPCA Animal Poison Control data show stomach and gut ulceration can occur. Treatment works best when started early, before signs appear. Call poison control or your veterinarian now.',
+      detail: 'The estimated dose is at or above 5 mg per kg body weight (about 2.3 mg per lb), where ASPCA Animal Poison Control data show stomach and gut ulceration can occur. Treatment works best when started early, before signs appear. Call poison control or your veterinarian now.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' }]
     },
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated dose is below the lowest documented ulcer threshold, but naproxen is not considered safe for dogs.',
-      detail: 'The estimated dose is under 5 mg per kg. Single doses of 1 to 7 mg per kg have still caused vomiting and lethargy in dogs, and naproxen lasts for days in a dog\'s body. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite over the next several days.',
+      detail: 'The estimated dose is under 5 mg per kg (about 2.3 mg per lb). Single doses of 1 to 7 mg per kg (about 0.45 to 3.2 mg per lb) have still caused vomiting and lethargy in dogs, and naproxen lasts for days in a dog\'s body. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite over the next several days.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Monitor closely for the next few days', sub: 'Vomiting, black or tarry stool, or changes in thirst or urination warrant a vet visit' }]
     }
   };
@@ -114,7 +123,7 @@
     if (r.bumped) {
       extra = 'This result was raised to Emergency because older dogs, dogs with kidney, liver, or stomach problems, and dogs on other NSAIDs or steroids are at higher risk of kidney injury at this dose.';
     } else if (r.mgKg >= SEVERE_MG_KG) {
-      extra = 'This estimate is at or above 35 mg/kg, a single dose that has caused vomiting blood, black stool, and severe belly pain in a dog. Go to an emergency vet now.';
+      extra = 'This estimate is at or above 35 mg/kg (about 16 mg per lb), a single dose that has caused vomiting blood, black stool, and severe belly pain in a dog. Go to an emergency vet now.';
     }
     render(r.tier, COPY[r.tier], extra, r.mgKg.toFixed(1) + ' mg/kg', Math.round(r.total) + ' mg');
   });

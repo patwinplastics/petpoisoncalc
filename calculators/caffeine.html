@@ -86,7 +86,7 @@
       "name": "How much caffeine is toxic to a dog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Veterinary references report mild signs such as vomiting and restlessness at about 20 mg of methylxanthine per kg of body weight, heart rhythm problems at 40 to 50 mg per kg, and seizures at 60 mg per kg or more (Merck Veterinary Manual). Caffeine itself has a reported lethal dose of about 140 mg per kg. Caffeine pills and coffee beans pack a large dose into a small amount, so call poison control for any amount."
+        "text": "Veterinary references report mild signs such as vomiting and restlessness at about 20 mg of methylxanthine per kg of body weight (about 9.1 mg per lb), heart rhythm problems at 40 to 50 mg per kg (about 18 to 23 mg per lb), and seizures at 60 mg per kg (about 27 mg per lb) or more (Merck Veterinary Manual). Caffeine itself has a reported lethal dose of about 140 mg per kg (about 64 mg per lb). Caffeine pills and coffee beans pack a large dose into a small amount, so call poison control for any amount."
       }
     },
     {
@@ -110,7 +110,7 @@
       "name": "How much caffeine is toxic to a cat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No cat-specific dose is established well enough to set a cutoff here. Reference tables list toxic doses for cats of about 80 to 150 mg per kg, and cats are somewhat more sensitive to methylxanthines than dogs. Because of that and because cats are small, this calculator treats any caffeine a cat swallows as an emergency."
+        "text": "No cat-specific dose is established well enough to set a cutoff here. Reference tables list toxic doses for cats of about 80 to 150 mg per kg (about 36 to 68 mg per lb), and cats are somewhat more sensitive to methylxanthines than dogs. Because of that and because cats are small, this calculator treats any caffeine a cat swallows as an emergency."
       }
     },
     {
@@ -208,7 +208,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
             <strong>Caffeine can cause a racing heart, tremors, and seizures, and pills and beans are far stronger than coffee.</strong>
-            <p>In dogs, signs of methylxanthine poisoning start at about 20 mg per kg of body weight, heart rhythm problems at 40 to 50 mg per kg, and seizures at 60 mg per kg or more (Merck Veterinary Manual). There is no established cutoff for cats, so any amount is treated as an emergency. This tool estimates relative urgency using published veterinary data. It cannot rule out risk, and every ingestion should be evaluated by a veterinarian or animal poison control.</p>
+            <p>In dogs, signs of methylxanthine poisoning start at about 20 mg per kg of body weight (about 9.1 mg per lb), heart rhythm problems at 40 to 50 mg per kg (about 18 to 23 mg per lb), and seizures at 60 mg per kg (about 27 mg per lb) or more (Merck Veterinary Manual). There is no established cutoff for cats, so any amount is treated as an emergency. This tool estimates relative urgency using published veterinary data. It cannot rule out risk, and every ingestion should be evaluated by a veterinarian or animal poison control.</p>
           </div>
         </div>
       </header>
@@ -240,7 +240,7 @@
             <div class="field-group">
               <span class="field-label">Which pet?</span>
               <div class="seg-group" role="group" aria-label="Which pet?" style="grid-template-columns: 1fr 1fr;">
-                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per kg</span></button>
+                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per lb or kg</span></button>
                 <button type="button" class="seg-btn" id="spCat" data-v="cat" aria-pressed="false"><strong>Cat</strong><span>No established cutoff: treated as an emergency</span></button>
               </div>
             </div>
@@ -312,7 +312,7 @@
               <div class="dose-readout">
                 <div class="dose-stat">
                   <span class="num" id="doseMgKg">-</span>
-                  <span class="lbl">Estimated caffeine dose (mg per kg body weight)</span>
+                  <span class="lbl">Estimated caffeine dose (mg per kg and per lb of body weight)</span>
                 </div>
                 <div class="dose-stat">
                   <span class="num" id="doseTotal">-</span>
@@ -413,24 +413,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="hl">About 20 mg/kg (dogs)</td>
+                  <td class="hl">About 20 mg/kg (about 9.1 mg per lb) (dogs)</td>
                   <td>Mild signs: vomiting, diarrhea, extra thirst. This is the figure for methylxanthines in general, which includes caffeine (Merck Veterinary Manual).</td>
                 </tr>
                 <tr>
-                  <td class="hl">40 to 50 mg/kg (dogs)</td>
+                  <td class="hl">40 to 50 mg/kg (about 18 to 23 mg per lb) (dogs)</td>
                   <td>Effects on the heart, including a fast or abnormal rhythm (Merck Veterinary Manual)</td>
                 </tr>
                 <tr>
-                  <td class="hl">60 mg/kg and up (dogs)</td>
+                  <td class="hl">60 mg/kg (about 27 mg per lb) and up (dogs)</td>
                   <td>Seizures (Merck Veterinary Manual)</td>
                 </tr>
                 <tr>
-                  <td class="hl">About 140 mg/kg (dogs)</td>
+                  <td class="hl">About 140 mg/kg (about 64 mg per lb) (dogs)</td>
                   <td>Reported lethal dose of caffeine in dogs (Gugler and colleagues, 2013; American College of Veterinary Pharmacists)</td>
                 </tr>
                 <tr>
                   <td class="hl">Cats</td>
-                  <td>Toxic doses of about 80 to 150 mg/kg are listed, and cats are slightly more sensitive than dogs (American College of Veterinary Pharmacists; Gugler and colleagues, 2013). No firm cutoff is set for signs.</td>
+                  <td>Toxic doses of about 80 to 150 mg/kg (about 36 to 68 mg per lb) are listed, and cats are slightly more sensitive than dogs (American College of Veterinary Pharmacists; Gugler and colleagues, 2013). No firm cutoff is set for signs.</td>
                 </tr>
                 <tr>
                   <td class="hl">Coffee beans and grounds</td>
@@ -447,7 +447,7 @@
               </tbody>
             </table>
           </div>
-          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: 40 mg of caffeine per kg and above = Emergency, with a seizure-range warning at 60 mg/kg and above. Below 40 mg/kg = Urgent. Any unknown amount is shown as Emergency. For cats, any amount is shown as Emergency, because no cutoff has been established. The 20, 40, and 60 mg/kg figures are published for methylxanthines as a group and are applied to caffeine here. There is no "safe" result, and even the lowest result says to call now.</p>
+          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: 40 mg of caffeine per kg (about 18 mg per lb) and above = Emergency, with a seizure-range warning at 60 mg/kg (about 27 mg per lb) and above. Below 40 mg/kg (about 18 mg per lb) = Urgent. Any unknown amount is shown as Emergency. For cats, any amount is shown as Emergency, because no cutoff has been established. The 20, 40, and 60 mg/kg (about 9, 18, and 27 mg per lb) figures are published for methylxanthines as a group and are applied to caffeine here. There is no "safe" result, and even the lowest result says to call now.</p>
         </section>
 
       </main>
@@ -458,13 +458,13 @@
         <h2 id="calc-faq-heading">Common questions</h2>
         <div class="faq-list">
           <h3>How much caffeine is toxic to a dog?</h3>
-          <p>Veterinary references report mild signs such as vomiting and restlessness at about 20 mg of methylxanthine per kg of body weight, heart rhythm problems at 40 to 50 mg per kg, and seizures at 60 mg per kg or more (Merck Veterinary Manual). Caffeine itself has a reported lethal dose of about 140 mg per kg. Caffeine pills and coffee beans pack a large dose into a small amount, so call poison control for any amount.</p>
+          <p>Veterinary references report mild signs such as vomiting and restlessness at about 20 mg of methylxanthine per kg of body weight (about 9.1 mg per lb), heart rhythm problems at 40 to 50 mg per kg (about 18 to 23 mg per lb), and seizures at 60 mg per kg (about 27 mg per lb) or more (Merck Veterinary Manual). Caffeine itself has a reported lethal dose of about 140 mg per kg (about 64 mg per lb). Caffeine pills and coffee beans pack a large dose into a small amount, so call poison control for any amount.</p>
           <h3>My dog ate coffee grounds. What should I do?</h3>
           <p>Take away what is left, note how much is missing, and call ASPCA Animal Poison Control at (888) 426-4435 or Pet Poison Helpline at (855) 764-7661. Dry coffee grounds and beans hold a lot of caffeine, about 280 to 570 mg per ounce, so even a small mouthful matters for a small dog. Do not make your dog vomit unless a professional tells you to.</p>
           <h3>Is a lick of coffee dangerous for a dog or cat?</h3>
           <p>A lick or a sip is a very small dose, but this calculator never calls any amount safe. Brewed coffee holds roughly 20 mg of caffeine per fluid ounce at the high end, so a small cat or a toy dog can reach a harmful dose with a few ounces. If your pet drank more than a lick, or you are unsure, call poison control.</p>
           <h3>How much caffeine is toxic to a cat?</h3>
-          <p>No cat-specific dose is established well enough to set a cutoff here. Reference tables list toxic doses for cats of about 80 to 150 mg per kg, and cats are somewhat more sensitive to methylxanthines than dogs. Because of that and because cats are small, this calculator treats any caffeine a cat swallows as an emergency.</p>
+          <p>No cat-specific dose is established well enough to set a cutoff here. Reference tables list toxic doses for cats of about 80 to 150 mg per kg (about 36 to 68 mg per lb), and cats are somewhat more sensitive to methylxanthines than dogs. Because of that and because cats are small, this calculator treats any caffeine a cat swallows as an emergency.</p>
           <h3>Are energy drinks or caffeine pills worse than coffee?</h3>
           <p>Per spoonful or per pill, yes. Caffeine pills and pre-workout powders can hold 100 to 200 mg or more in one tablet, and Pet Poison Helpline notes that fatality is common when dogs ingest caffeine pills. Energy drinks can also contain xylitol or other sweeteners and added stimulants. Check the label and call poison control.</p>
         </div>
@@ -489,8 +489,8 @@
         <h2 id="sources-heading">Sources</h2>
         <p class="sources-meta">Reviewed against the sources below on November 25, 2026 by PetPoisonCalc.</p>
         <ol>
-          <li>Hayes C. <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" target="_blank" rel="noopener noreferrer">Chocolate Toxicosis in Animals</a>, Merck Veterinary Manual (full review September 2024). Source of the 20, 40 to 50, and 60 mg/kg methylxanthine thresholds, which cover both theobromine and caffeine.</li>
-          <li>American College of Veterinary Pharmacists, <a href="https://vetmeds.org/pet-poison-control-list/caffeine/" target="_blank" rel="noopener noreferrer">Caffeine</a> (toxic doses of 140 mg/kg in dogs and 80 to 150 mg/kg in cats; signs within 1 to 2 hours)</li>
+          <li>Hayes C. <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" target="_blank" rel="noopener noreferrer">Chocolate Toxicosis in Animals</a>, Merck Veterinary Manual (full review September 2024). Source of the 20, 40 to 50, and 60 mg/kg (about 9, 18 to 23, and 27 mg per lb) methylxanthine thresholds, which cover both theobromine and caffeine.</li>
+          <li>American College of Veterinary Pharmacists, <a href="https://vetmeds.org/pet-poison-control-list/caffeine/" target="_blank" rel="noopener noreferrer">Caffeine</a> (toxic doses of 140 mg/kg (about 64 mg per lb) in dogs and 80 to 150 mg/kg (about 36 to 68 mg per lb) in cats; signs within 1 to 2 hours)</li>
           <li>Gugler K, Piscitelli C, Dennis J. <a href="http://assets.prod.vetlearn.com.s3.amazonaws.com/7e/07cb10bd6611e28e71005056ad4736/file/PV2013_Gugler_CE.pdf" target="_blank" rel="noopener noreferrer">Common Foods Toxic to Dogs and Cats</a>, Today's Veterinary Practice, 2013 (caffeine in coffee beans, tea, and soft drinks; cats slightly more sensitive)</li>
           <li>DeClementi C. <a href="https://www.dvm360.com/view/chocolate-proceedings/1000" target="_blank" rel="noopener noreferrer">Chocolate (Proceedings)</a>, dvm360, 2011 (caffeine half-life and doses in dogs and cats)</li>
           <li>Pet Poison Helpline, <a href="https://www.petpoisonhelpline.com/pet-owners/poison-proof-your-home/kitchen/" target="_blank" rel="noopener noreferrer">Kitchen Toxins To Pets</a>, (855) 764-7661 (signs, duration, caffeine pills)</li>
@@ -568,6 +568,6 @@
 <script src="../assets/ingest-timer.js?v=2026110402" defer></script>
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/multi-check.js?v=2026112701" defer></script>
-<script src="./caffeine.js?v=2026112501"></script>
+<script src="./caffeine.js?v=2026112901"></script>
 </body>
 </html>

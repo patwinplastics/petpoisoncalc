@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
+
   // Theme toggle lives in /assets/shell.js.
 
   /* ============================================
@@ -28,7 +38,7 @@
   };
 
   // Conservative threshold in grams per kg body weight, expressed in raw-onion-equivalent terms
-  var THRESHOLD_CAUTION = 15;   // low end of documented raw onion range (15-30 g/kg)
+  var THRESHOLD_CAUTION = 15;   // low end of documented raw onion range (15-30 g/kg (about 6.8 to 14 g per lb))
   var THRESHOLD_URGENT = 30;    // high end of documented raw onion range
   // Emergency tier: garlic-equivalent dose crosses well past the documented range
 
@@ -131,7 +141,7 @@
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose falls within the documented toxic range for dogs.',
-      detail: 'The estimated dose (adjusted for garlic and concentrated-form potency) is within the 15 to 30 gram per kilogram range the Merck Veterinary Manual associates with toxicity in dogs. Because clinical signs of hemolytic anemia often do not appear for 3 to 5 days, a normal-looking dog right now does not rule out a problem developing. Call poison control or your veterinarian now to establish a monitoring and bloodwork plan.',
+      detail: 'The estimated dose (adjusted for garlic and concentrated-form potency) is within the 15 to 30 gram per kilogram (about 6.8 to 14 gram per lb) range the Merck Veterinary Manual associates with toxicity in dogs. Because clinical signs of hemolytic anemia often do not appear for 3 to 5 days, a normal-looking dog right now does not rule out a problem developing. Call poison control or your veterinarian now to establish a monitoring and bloodwork plan.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -140,8 +150,8 @@
     },
     caution: {
       label: 'Contact a professional today',
-      headline: 'This estimated dose is under the 15 g/kg level this calculator uses for its higher tiers, but it may still be enough to cause harm.',
-      detail: 'Onion toxicosis has been reported in dogs that ate more than 0.5% of their body weight in onion (about 5 g per kg), well below the 15 to 30 g/kg range often cited. Individual sensitivity varies, and garlic and concentrated onion products are easy to underestimate. Call poison control or your veterinarian now to review this estimate, and watch for lethargy, pale gums, or dark urine over the next 5 days, since effects from Allium ingestion are frequently delayed.',
+      headline: 'This estimated dose is under the 15 g/kg (about 6.8 g per lb) level this calculator uses for its higher tiers, but it may still be enough to cause harm.',
+      detail: 'Onion toxicosis has been reported in dogs that ate more than 0.5% of their body weight in onion (about 5 g per kg (about 2.3 g per lb)), well below the 15 to 30 g/kg (about 6.8 to 14 g per lb) range often cited. Individual sensitivity varies, and garlic and concentrated onion products are easy to underestimate. Call poison control or your veterinarian now to review this estimate, and watch for lethargy, pale gums, or dark urine over the next 5 days, since effects from Allium ingestion are frequently delayed.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -166,7 +176,7 @@
     resultHeadline.textContent = copy.headline;
     resultDetail.innerHTML = copy.detail;
 
-    doseGKg.textContent = calc.gPerKg.toFixed(1) + ' g/kg';
+    doseGKg.textContent = withLb(calc.gPerKg.toFixed(1) + ' g/kg'); doseGKg.style.whiteSpace = 'pre-line';
     doseTotalG.textContent = calc.amountGrams.toFixed(1) + ' g';
 
     actionBlock.innerHTML = '';

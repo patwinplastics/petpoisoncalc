@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -120,13 +129,13 @@
     seizure: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where seizures are reported in dogs.',
-      detail: 'The estimate is at or above 60 mg of caffeine per kg of body weight, the dose linked to seizures for methylxanthines. A racing heart, tremors, high body temperature, and collapse are possible. Go to an emergency vet now and call poison control on the way.',
+      detail: 'The estimate is at or above 60 mg of caffeine per kg of body weight (about 27 mg per lb), the dose linked to seizures for methylxanthines. A racing heart, tremors, high body temperature, and collapse are possible. Go to an emergency vet now and call poison control on the way.',
       actions: ER_ACTIONS
     },
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where heart effects are reported in dogs.',
-      detail: 'The estimate is at or above 40 mg of caffeine per kg of body weight, where a fast or abnormal heart rhythm is reported. Treatment works best before signs start. Call animal poison control or an emergency vet now.',
+      detail: 'The estimate is at or above 40 mg of caffeine per kg of body weight (about 18 mg per lb), where a fast or abnormal heart rhythm is reported. Treatment works best before signs start. Call animal poison control or an emergency vet now.',
       actions: ER_ACTIONS
     },
     unknownAmount: {
@@ -138,13 +147,13 @@
     mild: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is in the range where mild to moderate signs are reported in dogs, so call now.',
-      detail: 'The estimate is between 20 and 40 mg of caffeine per kg. Vomiting, restlessness, panting, thirst, and a fast heart rate are reported in this range, and the product strength is easy to misjudge. Call poison control or your vet now, keep your dog calm and quiet, and watch for tremors or a racing heart.',
+      detail: 'The estimate is between 20 and 40 mg of caffeine per kg (about 9.1 to 18 mg per lb). Vomiting, restlessness, panting, thirst, and a fast heart rate are reported in this range, and the product strength is easy to misjudge. Call poison control or your vet now, keep your dog calm and quiet, and watch for tremors or a racing heart.',
       actions: URGENT_ACTIONS
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is below the lowest dose where signs are reported in dogs, but it still needs a call.',
-      detail: 'The estimate is under 20 mg of caffeine per kg. Individual dogs vary, product strength varies, and the amount eaten is easy to underestimate. Call poison control or your vet now for advice, and watch for restlessness, panting, vomiting, shaking, or a racing heart over the next several hours.',
+      detail: 'The estimate is under 20 mg of caffeine per kg (about 9.1 mg per lb). Individual dogs vary, product strength varies, and the amount eaten is easy to underestimate. Call poison control or your vet now for advice, and watch for restlessness, panting, vomiting, shaking, or a racing heart over the next several hours.',
       actions: URGENT_ACTIONS
     }
   };
