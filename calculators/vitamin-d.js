@@ -88,7 +88,7 @@
       detail: 'Based on what you entered, this is at or above the vitamin D dose linked to dangerous calcium levels, your pet is a cat, or the product is a high-potency cream or rodent bait. Call animal poison control or an emergency vet now. Bring the bottle or tube.',
       actions: [ACT_ASPCA, ACT_PPH, ER_ACT] },
     urgent: { label: 'Urgent: contact a professional now', headline: 'This amount is in the range where dogs have shown signs.',
-      detail: 'The estimated dose is at or above 0.1 mg per kg (4,000 IU per kg), or about 0.045 mg (1,800 IU) per lb, the lowest dose linked to signs. A vet may recommend making your dog vomit and checking calcium over the next few days. Call poison control or your vet now.',
+      detail: 'The estimated dose is at or above 0.1 mg per kg (about 0.045 mg per lb) (4,000 IU per kg (about 1,800 IU per lb)), or about 0.045 mg (1,800 IU) per lb, the lowest dose linked to signs. A vet may recommend making your dog vomit and checking calcium over the next few days. Call poison control or your vet now.',
       actions: [ACT_ASPCA, ACT_PPH, VET_ACT] },
     caution: { label: 'Contact a professional now', headline: 'This estimate is below doses linked to signs, but professional guidance is still recommended.',
       detail: 'The estimated dose is under 0.1 mg per kg (about 0.045 mg per lb). Labels, counts, and individual dogs vary. Call poison control or your vet to confirm, and watch for vomiting, not eating, or extra thirst over the next 2 to 3 days.',
