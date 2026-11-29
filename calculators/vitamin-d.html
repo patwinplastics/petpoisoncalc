@@ -112,7 +112,7 @@
       "name": "How much vitamin D is toxic to a dog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Signs have been reported at about 0.1 mg per kg, which is 4,000 IU per kg. For a 20 lb (9 kg) dog that is about 36,000 IU, which can be a few high-strength pills or less than one 50,000 IU capsule."
+        "text": "Signs have been reported at about 0.1 mg per kg, which is 4,000 IU per kg (about 0.045 mg or 1,800 IU per lb). For a 20 lb (9 kg) dog that is about 36,000 IU, which can be a few high-strength pills or less than one 50,000 IU capsule."
       }
     },
     {
@@ -241,7 +241,7 @@
             <div class="field-group">
               <span class="field-label">Which pet?</span>
               <div class="seg-group" role="group" aria-label="Which pet?" style="grid-template-columns: 1fr 1fr;">
-                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per kg</span></button>
+                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per lb or kg</span></button>
                 <button type="button" class="seg-btn" id="spCat" data-v="cat" aria-pressed="false"><strong>Cat</strong><span>No established cutoff: treated as an emergency</span></button>
               </div>
             </div>
@@ -316,7 +316,7 @@
               <div class="dose-readout">
                 <div class="dose-stat">
                   <span class="num" id="doseMgKg">-</span>
-                  <span class="lbl">Estimated vitamin D dose (mg per kg)</span>
+                  <span class="lbl">Estimated vitamin D dose (mg per kg and per lb)</span>
                 </div>
                 <div class="dose-stat">
                   <span class="num" id="doseTotal">-</span>
@@ -423,15 +423,15 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="hl">0.1 mg/kg (4,000 IU/kg)</td>
+                  <td class="hl">0.1 mg/kg (4,000 IU/kg), about 0.045 mg (1,800 IU) per lb</td>
                   <td>Clinical signs may be seen at doses this low</td>
                 </tr>
                 <tr>
-                  <td class="hl">0.5 mg/kg (20,000 IU/kg)</td>
+                  <td class="hl">0.5 mg/kg (20,000 IU/kg), about 0.23 mg (9,100 IU) per lb</td>
                   <td>Marked rises in calcium and phosphorus, with mineral deposits in soft tissues</td>
                 </tr>
                 <tr>
-                  <td class="hl">13 mg/kg</td>
+                  <td class="hl">13 mg/kg (about 5.9 mg per lb)</td>
                   <td>Reported acute lethal dose</td>
                 </tr>
                 <tr>
@@ -441,7 +441,7 @@
               </tbody>
             </table>
           </div>
-          <p class="field-hint" style="margin-top: var(--space-3);">How this calculator sorts results: for dogs, under 0.1 mg/kg = contact a professional now; 0.1 to under 0.5 mg/kg = Urgent; 0.5 mg/kg and above = Emergency. Any amount for a cat, any psoriasis cream with calcipotriene or calcitriol, and any vitamin D3 rodent bait = Emergency.</p>
+          <p class="field-hint" style="margin-top: var(--space-3);">How this calculator sorts results: for dogs, under 0.1 mg/kg (about 0.045 mg per lb) = contact a professional now; 0.1 to under 0.5 mg/kg (about 0.045 to under 0.23 mg per lb) = Urgent; 0.5 mg/kg (about 0.23 mg per lb) and above = Emergency. Any amount for a cat, any psoriasis cream with calcipotriene or calcitriol, and any vitamin D3 rodent bait = Emergency.</p>
         </section>
 
       </main>
@@ -451,7 +451,7 @@
         <h2 id="calc-faq-heading">Common Questions</h2>
         <div class="faq-list">
           <h3>How much vitamin D is toxic to a dog?</h3>
-          <p>Signs have been reported at about 0.1 mg per kg, which is 4,000 IU per kg. For a 20 lb (9 kg) dog that is about 36,000 IU, which can be a few high-strength pills or less than one 50,000 IU capsule.</p>
+          <p>Signs have been reported at about 0.1 mg per kg, which is 4,000 IU per kg (about 0.045 mg or 1,800 IU per lb). For a 20 lb (9 kg) dog that is about 36,000 IU, which can be a few high-strength pills or less than one 50,000 IU capsule.</p>
           <h3>My dog ate one vitamin D gummy. Is that an emergency?</h3>
           <p>It depends on the strength and your dog&rsquo;s size, so enter both above. Either way, call poison control or your vet. Many gummies also contain xylitol, which is a separate emergency.</p>
           <h3>Why can my pet look fine after eating vitamin D?</h3>
@@ -552,6 +552,6 @@
 <script src="../assets/ingest-timer.js?v=2026110402" defer></script>
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/multi-check.js?v=2026112701" defer></script>
-<script src="./vitamin-d.js?v=2026112701"></script>
+<script src="./vitamin-d.js?v=2026112901"></script>
 </body>
 </html>

@@ -85,7 +85,7 @@
       "name": "How much aspirin is toxic to a dog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Veterinary references report stomach upset and vomiting in dogs from about 50 mg of aspirin per kg of body weight, and severe poisoning across a wide range of about 100 to 500 mg per kg. One 325 mg regular aspirin is about 72 mg per kg for a 10 lb dog and about 24 mg per kg for a 30 lb dog. Call poison control or your vet for any amount."
+        "text": "Veterinary references report stomach upset and vomiting in dogs from about 50 mg of aspirin per kg of body weight (about 23 mg per lb), and severe poisoning across a wide range of about 100 to 500 mg per kg (about 45 to 227 mg per lb). One 325 mg regular aspirin is about 72 mg per kg (about 33 mg per lb) for a 10 lb dog and about 24 mg per kg (about 11 mg per lb) for a 30 lb dog. Call poison control or your vet for any amount."
       }
     },
     {
@@ -223,7 +223,7 @@
             <div class="field-group">
               <span class="field-label">Which pet?</span>
               <div class="seg-group" role="group" aria-label="Which pet?" style="grid-template-columns: 1fr 1fr;">
-                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per kg</span></button>
+                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per lb or kg</span></button>
                 <button type="button" class="seg-btn" id="spCat" data-v="cat" aria-pressed="false"><strong>Cat</strong><span>Very sensitive: any amount is treated as an emergency</span></button>
               </div>
             </div>
@@ -284,7 +284,7 @@
               <div class="dose-readout">
                 <div class="dose-stat">
                   <span class="num" id="doseMgKg">-</span>
-                  <span class="lbl">Estimated dose (mg aspirin per kg body weight)</span>
+                  <span class="lbl">Estimated dose (mg aspirin per kg and per lb of body weight)</span>
                 </div>
                 <div class="dose-stat">
                   <span class="num" id="doseTotal">-</span>
@@ -393,29 +393,29 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="hl">Dogs: 50 mg/kg</td>
-                  <td>Stomach and gut signs alone may occur (Small Animal Critical Care Medicine, Salicylates chapter). At 50 mg/kg every 12 hours, dogs vomited about 2 hours after each dose (IVIS Veterinary Toxicology).</td>
+                  <td class="hl">Dogs: 50 mg/kg (about 23 mg per lb)</td>
+                  <td>Stomach and gut signs alone may occur (Small Animal Critical Care Medicine, Salicylates chapter). At 50 mg/kg (about 23 mg per lb) every 12 hours, dogs vomited about 2 hours after each dose (IVIS Veterinary Toxicology).</td>
                 </tr>
                 <tr>
-                  <td class="hl">Dogs: 100 to 500 mg/kg</td>
-                  <td>Severe signs of toxicity reported across this wide range; toxicity may result from an acute ingestion of 100 mg/kg (Small Animal Critical Care Medicine)</td>
+                  <td class="hl">Dogs: 100 to 500 mg/kg (about 45 to 227 mg per lb)</td>
+                  <td>Severe signs of toxicity reported across this wide range; toxicity may result from an acute ingestion of 100 mg/kg (about 45 mg per lb) (Small Animal Critical Care Medicine)</td>
                 </tr>
                 <tr>
-                  <td class="hl">Dogs: 450 mg/kg</td>
+                  <td class="hl">Dogs: 450 mg/kg (about 204 mg per lb)</td>
                   <td>A single ingestion can cause stomach upset, high body temperature, panting, seizures, or coma (Merck Veterinary Manual)</td>
                 </tr>
                 <tr>
-                  <td class="hl">Dogs: 25 to 50 mg/kg, repeated</td>
+                  <td class="hl">Dogs: 25 to 50 mg/kg (about 11 to 23 mg per lb), repeated</td>
                   <td>Stomach erosions and ulcers developed with repeated dosing over days to weeks (Merck Veterinary Manual)</td>
                 </tr>
                 <tr>
-                  <td class="hl">Cats: over 50 mg/kg</td>
-                  <td>Toxicosis may occur; any exposure over 100 mg/kg should be considered serious and potentially lethal (Small Animal Critical Care Medicine). Cats have reacted to much smaller repeated doses (Merck Veterinary Manual).</td>
+                  <td class="hl">Cats: over 50 mg/kg (about 23 mg per lb)</td>
+                  <td>Toxicosis may occur; any exposure over 100 mg/kg (about 45 mg per lb) should be considered serious and potentially lethal (Small Animal Critical Care Medicine). Cats have reacted to much smaller repeated doses (Merck Veterinary Manual).</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: under 50 mg/kg = contact a professional now; 50 to under 100 mg/kg = Urgent; 100 mg/kg and above = Emergency. If your dog is older, has kidney, liver, or stomach problems, or takes another NSAID or a steroid, any dose of 50 mg/kg or more is shown as Emergency. For cats, any amount is shown as Emergency, because no precise safe threshold has been published and cats clear aspirin very slowly. There is no published acute dose below which aspirin is known to cause no harm, so even the lowest result still says to call.</p>
+          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: under 50 mg/kg (about 23 mg per lb) = contact a professional now; 50 to under 100 mg/kg (about 23 to under 45 mg per lb) = Urgent; 100 mg/kg (about 45 mg per lb) and above = Emergency. If your dog is older, has kidney, liver, or stomach problems, or takes another NSAID or a steroid, any dose of 50 mg/kg (about 23 mg per lb) or more is shown as Emergency. For cats, any amount is shown as Emergency, because no precise safe threshold has been published and cats clear aspirin very slowly. There is no published acute dose below which aspirin is known to cause no harm, so even the lowest result still says to call.</p>
         </section>
 
       </main>
@@ -426,7 +426,7 @@
         <h2 id="calc-faq-heading">Common questions</h2>
         <div class="faq-list">
           <h3>How much aspirin is toxic to a dog?</h3>
-          <p>Veterinary references report stomach upset and vomiting in dogs from about 50 mg of aspirin per kg of body weight, and severe poisoning across a wide range of about 100 to 500 mg per kg. One 325 mg regular aspirin is about 72 mg per kg for a 10 lb dog and about 24 mg per kg for a 30 lb dog. Call poison control or your vet for any amount.</p>
+          <p>Veterinary references report stomach upset and vomiting in dogs from about 50 mg of aspirin per kg of body weight (about 23 mg per lb), and severe poisoning across a wide range of about 100 to 500 mg per kg (about 45 to 227 mg per lb). One 325 mg regular aspirin is about 72 mg per kg (about 33 mg per lb) for a 10 lb dog and about 24 mg per kg (about 11 mg per lb) for a 30 lb dog. Call poison control or your vet for any amount.</p>
           <h3>Is aspirin more dangerous for cats?</h3>
           <p>Yes. Cats clear aspirin very slowly (its half-life in cats is about 37 hours) and have reacted to small doses. This calculator treats any aspirin a cat eats as an emergency.</p>
           <h3>My dog ate one baby aspirin. What should I do?</h3>
@@ -531,6 +531,6 @@
 <script src="../assets/ingest-timer.js?v=2026110402" defer></script>
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/multi-check.js?v=2026112701" defer></script>
-<script src="./aspirin.js?v=2026102801"></script>
+<script src="./aspirin.js?v=2026112901"></script>
 </body>
 </html>

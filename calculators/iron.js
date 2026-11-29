@@ -35,12 +35,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    if ($('doseMgKg')) { $('doseMgKg').textContent = dose1; }
+    if ($('doseMgKg')) { $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line'; }
     if ($('doseTotal')) { $('doseTotal').textContent = dose2; }
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -75,13 +84,13 @@
   segGroup([$('fElem'), $('fSulf'), $('fFum'), $('fGluc')], function (b) { factor = parseFloat(b.getAttribute('data-v')); });
   var COPY = {
     emergency: { label: 'Emergency: act now', headline: 'This exposure needs immediate veterinary care.',
-      detail: 'Based on what you entered, this is above 60 mg of elemental iron per kg, the level where serious poisoning can develop, or your pet is already showing serious signs. Call animal poison control or an emergency vet now. Bring the bottle.',
+      detail: 'Based on what you entered, this is above 60 mg of elemental iron per kg (about 27 mg per lb), the level where serious poisoning can develop, or your pet is already showing serious signs. Call animal poison control or an emergency vet now. Bring the bottle.',
       actions: [ACT_ASPCA, ACT_PPH, ER_ACT] },
     urgent: { label: 'Urgent: contact a professional now', headline: 'This amount is in the range where pets can get sick.',
-      detail: 'The estimated dose is 20 to 60 mg of elemental iron per kg, where vomiting and diarrhea are possible. A vet may recommend making your pet vomit and checking iron levels. Call poison control or your vet now.',
+      detail: 'The estimated dose is 20 to 60 mg of elemental iron per kg (about 9.1 to 27 mg per lb), where vomiting and diarrhea are possible. A vet may recommend making your pet vomit and checking iron levels. Call poison control or your vet now.',
       actions: [ACT_ASPCA, ACT_PPH, VET_ACT] },
     caution: { label: 'Contact a professional now', headline: 'This estimate is below doses linked to toxic effects, but professional guidance is still recommended.',
-      detail: 'The estimated dose is under 20 mg of elemental iron per kg. Labels and counts are easy to get wrong. Call poison control or your vet to confirm, and watch for vomiting, diarrhea, or tiredness over the next day.',
+      detail: 'The estimated dose is under 20 mg of elemental iron per kg (about 9.1 mg per lb). Labels and counts are easy to get wrong. Call poison control or your vet to confirm, and watch for vomiting, diarrhea, or tiredness over the next day.',
       actions: [ACT_ASPCA, ACT_PPH, WATCH_ACT] }
   };
   $('calcForm').addEventListener('submit', function (e) {

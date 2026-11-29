@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -88,25 +97,25 @@
     cat: {
       label: 'Emergency: act now',
       headline: 'Treat any aspirin a cat eats as an emergency.',
-      detail: 'Cats lack much of the liver enzyme that clears aspirin, so it stays in their body for well over a day (a half-life of about 37.5 hours). Veterinary references report toxicity in cats above 50 mg per kg, and cats have reacted to much smaller repeated doses. Call animal poison control or an emergency vet now. If your vet prescribed aspirin for your cat and you think a dose was repeated or doubled, call your vet now.',
+      detail: 'Cats lack much of the liver enzyme that clears aspirin, so it stays in their body for well over a day (a half-life of about 37.5 hours). Veterinary references report toxicity in cats above 50 mg per kg (about 23 mg per lb), and cats have reacted to much smaller repeated doses. Call animal poison control or an emergency vet now. If your vet prescribed aspirin for your cat and you think a dose was repeated or doubled, call your vet now.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Go to the nearest emergency vet', sub: 'Bring the bottle so the vet can confirm strength and count' }]
     },
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where serious aspirin poisoning is reported in dogs.',
-      detail: 'The estimated dose is at or above 100 mg per kg body weight. Veterinary references report that an acute ingestion at this level may cause toxicity, with severe signs reported from 100 to 500 mg per kg, including stomach bleeding, fever, fast breathing, and a dangerous acid imbalance. There is no antidote, so early treatment matters. Call animal poison control or an emergency vet immediately.',
+      detail: 'The estimated dose is at or above 100 mg per kg body weight (about 45 mg per lb). Veterinary references report that an acute ingestion at this level may cause toxicity, with severe signs reported from 100 to 500 mg per kg (about 45 to 227 mg per lb), including stomach bleeding, fever, fast breathing, and a dangerous acid imbalance. There is no antidote, so early treatment matters. Call animal poison control or an emergency vet immediately.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Head to the nearest emergency vet', sub: 'Bring the pill bottle so the vet can confirm strength and count' }]
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is in the range where vomiting and stomach upset are reported.',
-      detail: 'The estimated dose is at or above 50 mg per kg body weight, where veterinary references report stomach and gut signs in dogs. Individual dogs vary and the exact toxic dose is not well established. Call poison control or your veterinarian now; treatment works best before signs appear.',
+      detail: 'The estimated dose is at or above 50 mg per kg body weight (about 23 mg per lb), where veterinary references report stomach and gut signs in dogs. Individual dogs vary and the exact toxic dose is not well established. Call poison control or your veterinarian now; treatment works best before signs appear.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' }]
     },
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated dose is below the lowest documented threshold for stomach signs in dogs, but aspirin is not considered safe to eat.',
-      detail: 'The estimated dose is under 50 mg per kg. Sources agree the toxic dose varies between dogs, and aspirin can irritate the stomach and affect blood clotting even at lower doses. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite.',
+      detail: 'The estimated dose is under 50 mg per kg (about 23 mg per lb). Sources agree the toxic dose varies between dogs, and aspirin can irritate the stomach and affect blood clotting even at lower doses. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Monitor closely for the next few days', sub: 'Vomiting, black or tarry stool, heavy panting, or weakness warrant a vet visit' }]
     }
   };
@@ -124,15 +133,15 @@
     var total = mg * count, mgKg = total / kg, extra = '', key;
     if (species === 'cat') {
       key = 'cat';
-      if (mgKg > CAT_SERIOUS_MG_KG) { extra = 'This estimate is above 100 mg/kg, a level veterinary references describe as serious and potentially lethal for cats.'; }
-      else if (mgKg > CAT_TOXIC_MG_KG) { extra = 'This estimate is above 50 mg/kg, where toxicity is reported in cats.'; }
+      if (mgKg > CAT_SERIOUS_MG_KG) { extra = 'This estimate is above 100 mg/kg (about 45 mg per lb), a level veterinary references describe as serious and potentially lethal for cats.'; }
+      else if (mgKg > CAT_TOXIC_MG_KG) { extra = 'This estimate is above 50 mg/kg (about 23 mg per lb), where toxicity is reported in cats.'; }
     } else {
       var r = calcDog(mgKg, $('riskFactor').checked);
       key = r.tier;
       if (r.bumped) {
         extra = 'This result was raised to Emergency because older dogs, dogs with kidney, liver, or stomach problems, and dogs on other NSAIDs or steroids are at higher risk of stomach ulcers and kidney injury.';
       } else if (mgKg >= DOG_SEVERE_MG_KG) {
-        extra = 'This estimate is at or above 450 mg/kg, a single dose that can cause high body temperature, panting, seizures, or coma in dogs. Go to an emergency vet now.';
+        extra = 'This estimate is at or above 450 mg/kg (about 204 mg per lb), a single dose that can cause high body temperature, panting, seizures, or coma in dogs. Go to an emergency vet now.';
       }
     }
     render(key === 'cat' ? 'emergency' : key, COPY[key], extra, mgKg.toFixed(1) + ' mg/kg', Math.round(total) + ' mg');

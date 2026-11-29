@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
+
   // Theme toggle lives in /assets/shell.js.
 
   /* ============================================
@@ -377,7 +387,7 @@
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where seizures have been documented.',
-      detail: 'Based on the weight, chocolate type, and amount entered, the estimated theobromine dose meets or exceeds 60 mg per kg body weight, the threshold associated with seizures in published veterinary data. Do not wait for symptoms. Call an emergency veterinarian or animal poison control immediately, and plan to have your dog seen in person right away.',
+      detail: 'Based on the weight, chocolate type, and amount entered, the estimated theobromine dose meets or exceeds 60 mg per kg body weight (about 27 mg per lb), the threshold associated with seizures in published veterinary data. Do not wait for symptoms. Call an emergency veterinarian or animal poison control immediately, and plan to have your dog seen in person right away.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -387,7 +397,7 @@
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose falls in a range associated with cardiac effects.',
-      detail: 'The estimated theobromine dose is at or above 40 mg per kg body weight, a range veterinary sources associate with abnormal heart rhythm and elevated heart rate. Individual sensitivity to theobromine varies, so this amount cannot be assumed safe. Call poison control or your veterinarian now, before symptoms start, so you have a documented case number and a treatment plan.',
+      detail: 'The estimated theobromine dose is at or above 40 mg per kg body weight (about 18 mg per lb), a range veterinary sources associate with abnormal heart rhythm and elevated heart rate. Individual sensitivity to theobromine varies, so this amount cannot be assumed safe. Call poison control or your veterinarian now, before symptoms start, so you have a documented case number and a treatment plan.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -397,7 +407,7 @@
     caution: {
       label: 'Contact a professional today',
       headline: 'This estimated dose is at or below the mild clinical sign threshold, but a professional check is still recommended.',
-      detail: 'The estimated theobromine dose is in a lower range, but individual dogs vary in sensitivity, and mild signs such as vomiting, diarrhea, and excessive thirst have been documented starting around 20 mg per kg body weight. Chocolate type is easy to misjudge, so if there is any doubt about what was eaten, treat this as the more serious category. Call poison control or your vet today and watch closely for symptoms over the next 24 to 72 hours.',
+      detail: 'The estimated theobromine dose is in a lower range, but individual dogs vary in sensitivity, and mild signs such as vomiting, diarrhea, and excessive thirst have been documented starting around 20 mg per kg body weight (about 9.1 mg per lb). Chocolate type is easy to misjudge, so if there is any doubt about what was eaten, treat this as the more serious category. Call poison control or your vet today and watch closely for symptoms over the next 24 to 72 hours.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -432,7 +442,7 @@
       }
     }
 
-    doseTheobromine.textContent = calc.mgPerKg.toFixed(1) + ' mg/kg';
+    doseTheobromine.textContent = withLb(calc.mgPerKg.toFixed(1) + ' mg/kg'); doseTheobromine.style.whiteSpace = 'pre-line';
     doseTotalMg.textContent = Math.round(calc.totalMg) + ' mg';
 
     actionBlock.innerHTML = '';

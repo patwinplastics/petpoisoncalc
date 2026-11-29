@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -106,25 +115,25 @@
     cat: {
       label: 'Emergency: act now',
       headline: 'Treat any nicotine a cat eats as an emergency.',
-      detail: 'There is no established toxic dose of nicotine for cats, and cats in poison control case data were reported at doses of about 1.7 mg per kg and higher. Nicotine acts within minutes to an hour and there is no antidote. Call animal poison control or an emergency vet now, even if your cat seems normal.',
+      detail: 'There is no established toxic dose of nicotine for cats, and cats in poison control case data were reported at doses of about 1.7 mg per kg (about 0.77 mg per lb) and higher. Nicotine acts within minutes to an hour and there is no antidote. Call animal poison control or an emergency vet now, even if your cat seems normal.',
       actions: ER_ACTIONS
     },
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range where nicotine poisoning signs are reported in dogs.',
-      detail: 'The estimated dose is at or above 1 mg of nicotine per kg body weight, the lowest dose at which clinical signs such as vomiting, tremors, a racing heart, and seizures have been reported. Signs can start within 15 to 90 minutes and there is no antidote. Call animal poison control or an emergency vet immediately.',
+      detail: 'The estimated dose is at or above 1 mg of nicotine per kg body weight (about 0.45 mg per lb), the lowest dose at which clinical signs such as vomiting, tremors, a racing heart, and seizures have been reported. Signs can start within 15 to 90 minutes and there is no antidote. Call animal poison control or an emergency vet immediately.',
       actions: ER_ACTIONS
     },
     emergencyProduct: {
       label: 'Emergency: act now',
       headline: 'The FDA calls this kind of nicotine exposure an emergency for pets.',
-      detail: 'The estimated dose is under 1 mg per kg, but the FDA advises that eating a whole cigarette, more than one cigarette butt, or any e-liquid is an emergency, and cigars and patches hold even more nicotine. Product strength varies, so the real dose may be higher than this estimate. Call animal poison control or an emergency vet now.',
+      detail: 'The estimated dose is under 1 mg per kg (about 0.45 mg per lb), but the FDA advises that eating a whole cigarette, more than one cigarette butt, or any e-liquid is an emergency, and cigars and patches hold even more nicotine. Product strength varies, so the real dose may be higher than this estimate. Call animal poison control or an emergency vet now.',
       actions: ER_ACTIONS
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is below the lowest dose where signs are reported, but no amount of nicotine is considered safe.',
-      detail: 'The estimated dose is under 1 mg per kg. Nicotine content varies between products, the margin of safety is narrow, and Pet Poison Helpline advises that home care is not appropriate even for small exposures. Call poison control or your vet now, and watch closely for vomiting, drooling, shaking, or agitation over the next few hours.',
+      detail: 'The estimated dose is under 1 mg per kg (about 0.45 mg per lb). Nicotine content varies between products, the margin of safety is narrow, and Pet Poison Helpline advises that home care is not appropriate even for small exposures. Call poison control or your vet now, and watch closely for vomiting, drooling, shaking, or agitation over the next few hours.',
       actions: URGENT_ACTIONS
     }
   };
@@ -166,7 +175,7 @@
       key = 'urgent';
     }
     if (mgKg >= DOG_LETHAL_MG_KG) {
-      extra = 'This estimate is at or above 9.2 mg/kg, reported as the minimum lethal dose in dogs. Go to an emergency vet now.';
+      extra = 'This estimate is at or above 9.2 mg/kg (about 4.2 mg per lb), reported as the minimum lethal dose in dogs. Go to an emergency vet now.';
     }
     if (product === 'gum') {
       extra += (extra ? ' ' : '') + 'Check the gum or lozenge label for xylitol. If it is listed, tell poison control and also use the xylitol calculator.';

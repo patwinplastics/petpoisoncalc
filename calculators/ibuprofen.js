@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -55,7 +64,7 @@
 
   /* Thresholds, mg ibuprofen per kg body weight, single acute ingestion.
      Merck Veterinary Manual; ASPCA APCC Toxicology Briefs (Dunayer 2004; Meadows & Gwaltney-Brant 2006). */
-  var GI_MG_KG = 25;     // vomiting / GI ulceration reported from 25 mg/kg
+  var GI_MG_KG = 25;     // vomiting / GI ulceration reported from 25 mg/kg (about 11 mg per lb)
   var RENAL_MG_KG = 175; // acute kidney injury risk increases
   var CNS_MG_KG = 400;   // seizures, ataxia, coma
   var LETHAL_MG_KG = 600;
@@ -78,19 +87,19 @@
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range linked to kidney injury in dogs.',
-      detail: 'The estimated dose is at or above 175 mg per kg body weight, where veterinary sources report an increased risk of acute kidney injury in addition to stomach bleeding and ulcers. Do not wait for symptoms. Call animal poison control or an emergency vet immediately and plan to have your dog seen in person right away.',
+      detail: 'The estimated dose is at or above 175 mg per kg body weight (about 79 mg per lb), where veterinary sources report an increased risk of acute kidney injury in addition to stomach bleeding and ulcers. Do not wait for symptoms. Call animal poison control or an emergency vet immediately and plan to have your dog seen in person right away.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Head to the nearest emergency vet', sub: 'Bring the pill bottle so the vet can confirm strength and count' }]
     },
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is in the range linked to stomach ulcers and vomiting.',
-      detail: 'The estimated dose is at or above 25 mg per kg body weight, where vomiting, diarrhea, and stomach ulceration have been reported in dogs. Treatment is most effective when started early, before signs appear. Call poison control or your veterinarian now.',
+      detail: 'The estimated dose is at or above 25 mg per kg body weight (about 11 mg per lb), where vomiting, diarrhea, and stomach ulceration have been reported in dogs. Treatment is most effective when started early, before signs appear. Call poison control or your veterinarian now.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' }]
     },
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated dose is below the documented single-dose threshold, but ibuprofen is not considered safe for dogs.',
-      detail: 'The estimated dose is under 25 mg per kg, the lowest single dose commonly cited for stomach and gut signs. Ibuprofen has a narrow margin of safety in dogs, ulcers have occurred at lower doses given over time, and older dogs or dogs with kidney disease are more sensitive. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite over the next several days.',
+      detail: 'The estimated dose is under 25 mg per kg (about 11 mg per lb), the lowest single dose commonly cited for stomach and gut signs. Ibuprofen has a narrow margin of safety in dogs, ulcers have occurred at lower doses given over time, and older dogs or dogs with kidney disease are more sensitive. Call poison control or your vet now to confirm, and watch for vomiting, black stool, or reduced appetite over the next several days.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Monitor closely for the next few days', sub: 'Vomiting, black or tarry stool, or changes in thirst or urination warrant a vet visit' }]
     }
   };
@@ -108,9 +117,9 @@
     var r = calc(kg, mg, count);
     var extra = '';
     if (r.mgKg > LETHAL_MG_KG) {
-      extra = 'This estimate is above 600 mg/kg, a dose described as potentially lethal. Seizures and coma can occur. Go to an emergency vet now.';
+      extra = 'This estimate is above 600 mg/kg (about 272 mg per lb), a dose described as potentially lethal. Seizures and coma can occur. Go to an emergency vet now.';
     } else if (r.mgKg > CNS_MG_KG) {
-      extra = 'This estimate is also above 400 mg/kg, where seizures, wobbliness, and coma have been reported.';
+      extra = 'This estimate is also above 400 mg/kg (about 181 mg per lb), where seizures, wobbliness, and coma have been reported.';
     }
     render(r.tier, COPY[r.tier], extra, r.mgKg.toFixed(1) + ' mg/kg', Math.round(r.total) + ' mg');
   });

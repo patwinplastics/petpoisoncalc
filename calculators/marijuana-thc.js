@@ -33,12 +33,21 @@
   }
   function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
   function render(tier, copy, detailExtra, dose1, dose2) {
     $('resultBanner').className = 'result-banner tier-' + tier;
     $('tierLabelText').textContent = copy.label;
     $('resultHeadline').textContent = copy.headline;
     $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
-    $('doseMgKg').textContent = dose1;
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
     $('doseTotal').textContent = dose2;
     var block = $('actionBlock');
     block.innerHTML = '';
@@ -86,7 +95,7 @@
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated dose is below the lowest dose linked to signs, but no amount of THC is considered safe for dogs.',
-      detail: 'The estimated dose is under 0.3 mg per kg, the low end of where mild signs are reported. THC labels are often wrong, and some dogs are more sensitive. Call poison control or your vet now to confirm, and watch for wobbliness, unusual sleepiness, or dribbling urine over the next 24 hours.',
+      detail: 'The estimated dose is under 0.3 mg per kg (about 0.14 mg per lb), the low end of where mild signs are reported. THC labels are often wrong, and some dogs are more sensitive. Call poison control or your vet now to confirm, and watch for wobbliness, unusual sleepiness, or dribbling urine over the next 24 hours.',
       actions: [ACT_ASPCA, ACT_PPH, { primary: false, tel: null, title: 'Keep your dog supervised for 24 hours', sub: 'Wobbliness, tremors, vomiting, or trouble waking warrant an immediate vet visit' }]
     }
   };

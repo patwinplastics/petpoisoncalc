@@ -112,7 +112,7 @@
       "name": "How much alcohol is toxic to a dog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no published safe amount. A medium-size dog was in a drunken stupor after about 1 gram of pure alcohol per kg, roughly two ounces of rum for an 18 kg (40 lb) dog. The lowest published lethal dose is 5.5 g/kg. Small dogs reach these doses with very little liquor."
+        "text": "There is no published safe amount. A medium-size dog was in a drunken stupor after about 1 gram of pure alcohol per kg (about 0.45 gram per lb), roughly two ounces of rum for a 40 lb (18 kg) dog. The lowest published lethal dose is 5.5 g/kg (about 2.5 g per lb). Small dogs reach these doses with very little liquor."
       }
     },
     {
@@ -225,7 +225,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
             <strong>Pets get drunk much faster than people, and alcohol can drop their blood sugar and body temperature.</strong>
-            <p>Beer, wine, liquor, hand sanitizer, mouthwash, and vanilla extract all contain alcohol. Dogs have become stuporous at about 1 g of alcohol per kg, and there is no established cutoff for cats. This tool never calls an amount safe. Contact a veterinarian or animal poison control after any amount.</p>
+            <p>Beer, wine, liquor, hand sanitizer, mouthwash, and vanilla extract all contain alcohol. Dogs have become stuporous at about 1 g of alcohol per kg (about 0.45 g per lb), and there is no established cutoff for cats. This tool never calls an amount safe. Contact a veterinarian or animal poison control after any amount.</p>
           </div>
         </div>
       </header>
@@ -241,7 +241,7 @@
             <div class="field-group">
               <span class="field-label">Which pet?</span>
               <div class="seg-group" role="group" aria-label="Which pet?" style="grid-template-columns: 1fr 1fr;">
-                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per kg</span></button>
+                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per lb or kg</span></button>
                 <button type="button" class="seg-btn" id="spCat" data-v="cat" aria-pressed="false"><strong>Cat</strong><span>No established cutoff: treated as an emergency</span></button>
               </div>
             </div>
@@ -321,7 +321,7 @@
               <div class="dose-readout">
                 <div class="dose-stat">
                   <span class="num" id="doseMgKg">-</span>
-                  <span class="lbl">Estimated alcohol dose (grams of pure alcohol per kg)</span>
+                  <span class="lbl">Estimated alcohol dose (grams of pure alcohol per kg and per lb)</span>
                 </div>
                 <div class="dose-stat">
                   <span class="num" id="doseTotal">-</span>
@@ -428,11 +428,11 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="hl">about 1 g/kg</td>
-                  <td>Case report: an 18 kg dog that drank 2 oz of 40% rum (about 1 g/kg) was in a drunken stupor</td>
+                  <td class="hl">about 1 g/kg (about 0.45 g per lb)</td>
+                  <td>Case report: an 18 kg dog that drank 2 oz of 40% rum (about 1 g/kg (about 0.45 g per lb)) was in a drunken stupor</td>
                 </tr>
                 <tr>
-                  <td class="hl">5.5 to 7.9 g/kg</td>
+                  <td class="hl">5.5 to 7.9 g/kg (about 2.5 to 3.6 g per lb)</td>
                   <td>Published oral lethal dose of pure alcohol in dogs (ASPCA APCC review)</td>
                 </tr>
                 <tr>
@@ -442,7 +442,7 @@
               </tbody>
             </table>
           </div>
-          <p class="field-hint" style="margin-top: var(--space-3);">How this calculator sorts results: grams of pure alcohol = mL &times; alcohol % &times; 0.789. Dogs under 1 g/kg = Urgent; 1 g/kg and above = Emergency. Any amount for a cat, or any pet showing signs, = Emergency. There is no lower tier because a dose that causes no signs has not been published.</p>
+          <p class="field-hint" style="margin-top: var(--space-3);">How this calculator sorts results: grams of pure alcohol = mL &times; alcohol % &times; 0.789. Dogs under 1 g/kg (about 0.45 g per lb) = Urgent; 1 g/kg (about 0.45 g per lb) and above = Emergency. Any amount for a cat, or any pet showing signs, = Emergency. There is no lower tier because a dose that causes no signs has not been published.</p>
         </section>
 
       </main>
@@ -452,7 +452,7 @@
         <h2 id="calc-faq-heading">Common Questions</h2>
         <div class="faq-list">
           <h3>How much alcohol is toxic to a dog?</h3>
-          <p>There is no published safe amount. A medium-size dog was in a drunken stupor after about 1 gram of pure alcohol per kg, roughly two ounces of rum for an 18 kg (40 lb) dog. The lowest published lethal dose is 5.5 g/kg. Small dogs reach these doses with very little liquor.</p>
+          <p>There is no published safe amount. A medium-size dog was in a drunken stupor after about 1 gram of pure alcohol per kg (about 0.45 gram per lb), roughly two ounces of rum for a 40 lb (18 kg) dog. The lowest published lethal dose is 5.5 g/kg (about 2.5 g per lb). Small dogs reach these doses with very little liquor.</p>
           <h3>My dog drank some beer. What should I do?</h3>
           <p>Call your vet or a poison control line now, even if your dog seems fine. Keep your dog warm and quiet, and do not make your dog vomit unless you are told to. Go in right away if your dog is wobbly, very sleepy, or hard to wake.</p>
           <h3>Is hand sanitizer dangerous for pets?</h3>
@@ -554,6 +554,6 @@
 <script src="../assets/ingest-timer.js?v=2026110402" defer></script>
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/multi-check.js?v=2026112701" defer></script>
-<script src="./alcohol.js?v=2026112701"></script>
+<script src="./alcohol.js?v=2026112901"></script>
 </body>
 </html>

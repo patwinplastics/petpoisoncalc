@@ -112,7 +112,7 @@
       "name": "How much nicotine is toxic to a dog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Clinical signs have been reported in dogs at doses as low as 1 mg of nicotine per kg of body weight, and 9.2 mg per kg is reported as the minimum lethal dose. A single cigarette butt (5 to 7 mg) is already more than 1 mg per kg for a dog under about 15 lb. Call poison control or your vet for any amount."
+        "text": "Clinical signs have been reported in dogs at doses as low as 1 mg of nicotine per kg of body weight (about 0.45 mg per lb), and 9.2 mg per kg (about 4.2 mg per lb) is reported as the minimum lethal dose. A single cigarette butt (5 to 7 mg) is already more than 1 mg per kg (about 0.45 mg per lb) for a dog under about 15 lb. Call poison control or your vet for any amount."
       }
     },
     {
@@ -144,7 +144,7 @@
       "name": "How much nicotine is toxic to a cat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no established toxic dose for cats, so this calculator treats any nicotine a cat eats as an emergency. Cats in poison control case data were reported at doses of about 1.7 mg per kg and higher."
+        "text": "There is no established toxic dose for cats, so this calculator treats any nicotine a cat eats as an emergency. Cats in poison control case data were reported at doses of about 1.7 mg per kg (about 0.77 mg per lb) and higher."
       }
     }
   ]
@@ -233,7 +233,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
             <strong>Nicotine acts fast, has a narrow safety margin, and has no antidote.</strong>
-            <p>Signs can start within 15 to 30 minutes after a pet swallows vape liquid and within about 15 to 90 minutes after tobacco (Pet Poison Helpline). Clinical signs have been reported at doses as low as 1 mg per kg of body weight, and Pet Poison Helpline advises that home care is not appropriate even for small exposures. This tool estimates relative urgency using published veterinary data. It cannot rule out risk, and every ingestion should be evaluated by a veterinarian or animal poison control. Nicotine gum, lozenges, and some vape liquids can also contain xylitol, which is toxic to dogs on its own.</p>
+            <p>Signs can start within 15 to 30 minutes after a pet swallows vape liquid and within about 15 to 90 minutes after tobacco (Pet Poison Helpline). Clinical signs have been reported at doses as low as 1 mg per kg of body weight (about 0.45 mg per lb), and Pet Poison Helpline advises that home care is not appropriate even for small exposures. This tool estimates relative urgency using published veterinary data. It cannot rule out risk, and every ingestion should be evaluated by a veterinarian or animal poison control. Nicotine gum, lozenges, and some vape liquids can also contain xylitol, which is toxic to dogs on its own.</p>
           </div>
         </div>
       </header>
@@ -265,7 +265,7 @@
             <div class="field-group">
               <span class="field-label">Which pet?</span>
               <div class="seg-group" role="group" aria-label="Which pet?" style="grid-template-columns: 1fr 1fr;">
-                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per kg</span></button>
+                <button type="button" class="seg-btn" id="spDog" data-v="dog" aria-pressed="true"><strong>Dog</strong><span>Risk rises with dose per lb or kg</span></button>
                 <button type="button" class="seg-btn" id="spCat" data-v="cat" aria-pressed="false"><strong>Cat</strong><span>No established toxic dose: treated as an emergency</span></button>
               </div>
             </div>
@@ -402,7 +402,7 @@
               <div class="dose-readout">
                 <div class="dose-stat">
                   <span class="num" id="doseMgKg">-</span>
-                  <span class="lbl">Estimated dose (mg nicotine per kg body weight)</span>
+                  <span class="lbl">Estimated dose (mg nicotine per kg and per lb of body weight)</span>
                 </div>
                 <div class="dose-stat">
                   <span class="num" id="doseTotal">-</span>
@@ -524,12 +524,12 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="hl">1 mg/kg</td>
-                  <td>Clinical signs reported in pets at doses as low as this (Tobacco Control, 2011; MSPCA-Angell). The UK Veterinary Poisons Information Service treats 1 mg/kg as potentially toxic.</td>
+                  <td class="hl">1 mg/kg (about 0.45 mg per lb)</td>
+                  <td>Clinical signs reported in pets at doses as low as this (Tobacco Control, 2011; MSPCA-Angell). The UK Veterinary Poisons Information Service treats 1 mg/kg (about 0.45 mg per lb) as potentially toxic.</td>
                 </tr>
                 <tr>
-                  <td class="hl">9.2 mg/kg (dogs)</td>
-                  <td>Reported minimum lethal oral dose in dogs (Tobacco Control, 2011). Other references give 9 to 12 mg/kg.</td>
+                  <td class="hl">9.2 mg/kg (about 4.2 mg per lb) (dogs)</td>
+                  <td>Reported minimum lethal oral dose in dogs (Tobacco Control, 2011). Other references give 9 to 12 mg/kg (about 4.1 to 5.4 mg per lb).</td>
                 </tr>
                 <tr>
                   <td class="hl">20 to 100 mg total</td>
@@ -537,7 +537,7 @@
                 </tr>
                 <tr>
                   <td class="hl">Cats</td>
-                  <td>No established toxic threshold. Poison control cases in cats involved doses of about 1.7 to 170 mg/kg (Tobacco Control, 2011).</td>
+                  <td>No established toxic threshold. Poison control cases in cats involved doses of about 1.7 to 170 mg/kg (about 0.77 to 77 mg per lb) (Tobacco Control, 2011).</td>
                 </tr>
                 <tr>
                   <td class="hl">Cigarette / butt / cigar</td>
@@ -554,7 +554,7 @@
               </tbody>
             </table>
           </div>
-          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: 1 mg/kg and above = Emergency. Below 1 mg/kg = Urgent, except that a whole cigarette, more than one cigarette butt, a cigar, or any e-liquid, pod, or patch is always shown as Emergency, because the FDA calls those an emergency for pets. Doses of 9.2 mg/kg and above add a lethal-range warning. For cats, any amount is shown as Emergency, because no toxic threshold has been established for cats. There is no "safe" result, and even the lowest result says to call now.</p>
+          <p class="field-hint" style="margin-top: var(--space-3);">This calculator uses, for dogs: 1 mg/kg (about 0.45 mg per lb) and above = Emergency. Below 1 mg/kg (about 0.45 mg per lb) = Urgent, except that a whole cigarette, more than one cigarette butt, a cigar, or any e-liquid, pod, or patch is always shown as Emergency, because the FDA calls those an emergency for pets. Doses of 9.2 mg/kg (about 4.2 mg per lb) and above add a lethal-range warning. For cats, any amount is shown as Emergency, because no toxic threshold has been established for cats. There is no "safe" result, and even the lowest result says to call now.</p>
         </section>
 
       </main>
@@ -565,7 +565,7 @@
         <h2 id="calc-faq-heading">Common questions</h2>
         <div class="faq-list">
           <h3>How much nicotine is toxic to a dog?</h3>
-          <p>Clinical signs have been reported in dogs at doses as low as 1 mg of nicotine per kg of body weight, and 9.2 mg per kg is reported as the minimum lethal dose. A single cigarette butt (5 to 7 mg) is already more than 1 mg per kg for a dog under about 15 lb. Call poison control or your vet for any amount.</p>
+          <p>Clinical signs have been reported in dogs at doses as low as 1 mg of nicotine per kg of body weight (about 0.45 mg per lb), and 9.2 mg per kg (about 4.2 mg per lb) is reported as the minimum lethal dose. A single cigarette butt (5 to 7 mg) is already more than 1 mg per kg (about 0.45 mg per lb) for a dog under about 15 lb. Call poison control or your vet for any amount.</p>
           <h3>My dog ate a cigarette butt. What should I do?</h3>
           <p>Call your vet or ASPCA Animal Poison Control at (888) 426-4435 now, even if your dog seems fine. The FDA calls eating a whole cigarette or more than one butt an emergency. Signs usually start within an hour. Do not give milk or antacids, which can increase nicotine absorption.</p>
           <h3>Is nicotine gum dangerous for dogs?</h3>
@@ -573,7 +573,7 @@
           <h3>Are vape pods and e-liquid worse than cigarettes?</h3>
           <p>Often, yes. Liquid nicotine is absorbed quickly, so signs can start within 15 to 30 minutes, and refill bottles and pods can hold a lot of nicotine. Pet Poison Helpline reports e-liquids from about 8 to 59 mg per mL. Treat any e-liquid ingestion as an emergency.</p>
           <h3>How much nicotine is toxic to a cat?</h3>
-          <p>There is no established toxic dose for cats, so this calculator treats any nicotine a cat eats as an emergency. Cats in poison control case data were reported at doses of about 1.7 mg per kg and higher.</p>
+          <p>There is no established toxic dose for cats, so this calculator treats any nicotine a cat eats as an emergency. Cats in poison control case data were reported at doses of about 1.7 mg per kg (about 0.77 mg per lb) and higher.</p>
         </div>
       </section>
       <!-- ============ LEARN MORE ============ -->
@@ -677,6 +677,6 @@
 <script src="../assets/ingest-timer.js?v=2026110402" defer></script>
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/multi-check.js?v=2026112701" defer></script>
-<script src="./nicotine.js?v=2026111101"></script>
+<script src="./nicotine.js?v=2026112901"></script>
 </body>
 </html>

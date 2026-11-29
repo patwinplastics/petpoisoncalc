@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
+
   // Theme toggle lives in /assets/shell.js.
 
   /* ============================================
@@ -127,7 +137,7 @@
     emergency: {
       label: 'Emergency: act now',
       headline: 'This estimated dose is in the range associated with severe liver injury.',
-      detail: 'Based on the weight and amount entered, the estimated xylitol dose meets or exceeds 500 mg per kg body weight, the threshold the Merck Veterinary Manual associates with severe hepatic (liver) insufficiency or failure, in addition to the hypoglycemia risk present at lower doses. Do not wait for symptoms. Call an emergency veterinarian or animal poison control immediately, and get your dog seen in person right away. Baseline liver enzyme testing and dextrose supplementation are typically needed even if your dog seems normal.',
+      detail: 'Based on the weight and amount entered, the estimated xylitol dose meets or exceeds 500 mg per kg body weight (about 227 mg per lb), the threshold the Merck Veterinary Manual associates with severe hepatic (liver) insufficiency or failure, in addition to the hypoglycemia risk present at lower doses. Do not wait for symptoms. Call an emergency veterinarian or animal poison control immediately, and get your dog seen in person right away. Baseline liver enzyme testing and dextrose supplementation are typically needed even if your dog seems normal.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -137,7 +147,7 @@
     urgent: {
       label: 'Urgent: contact a professional now',
       headline: 'This estimated dose is in the range associated with hypoglycemia.',
-      detail: 'The estimated xylitol dose is at or above 100 mg per kg body weight, the threshold veterinary sources associate with hypoglycemia (dangerously low blood sugar). Signs can appear within 30 minutes. Call poison control or your veterinarian now, and plan to have your dog seen and have blood glucose checked as soon as possible, even before symptoms appear.',
+      detail: 'The estimated xylitol dose is at or above 100 mg per kg body weight (about 45 mg per lb), the threshold veterinary sources associate with hypoglycemia (dangerously low blood sugar). Signs can appear within 30 minutes. Call poison control or your veterinarian now, and plan to have your dog seen and have blood glucose checked as soon as possible, even before symptoms appear.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -147,7 +157,7 @@
     caution: {
       label: 'Contact a professional now',
       headline: 'This estimated dose is below the documented hypoglycemia threshold, but professional guidance is still needed.',
-      detail: 'The estimated xylitol dose is below the 100 mg per kg threshold typically associated with hypoglycemia, but xylitol content in many products is inconsistently labeled, and dose estimates from gum pieces or baked goods carry real uncertainty. Call poison control or your veterinarian now to confirm this estimate is accurate for the specific product involved, and watch closely for weakness, vomiting, or loss of coordination over the next several hours.',
+      detail: 'The estimated xylitol dose is below the 100 mg per kg (about 45 mg per lb) threshold typically associated with hypoglycemia, but xylitol content in many products is inconsistently labeled, and dose estimates from gum pieces or baked goods carry real uncertainty. Call poison control or your veterinarian now to confirm this estimate is accurate for the specific product involved, and watch closely for weakness, vomiting, or loss of coordination over the next several hours.',
       actions: [
         { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' },
         { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' },
@@ -172,7 +182,7 @@
     resultHeadline.textContent = copy.headline;
     resultDetail.innerHTML = copy.detail;
 
-    doseMgKg.textContent = calc.mgPerKg.toFixed(1) + ' mg/kg';
+    doseMgKg.textContent = withLb(calc.mgPerKg.toFixed(1) + ' mg/kg'); doseMgKg.style.whiteSpace = 'pre-line';
     doseTotalG.textContent = calc.totalXylitolG.toFixed(2) + ' g';
 
     actionBlock.innerHTML = '';
