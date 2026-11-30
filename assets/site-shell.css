@@ -91,6 +91,15 @@
   }
 }
 
+/* AdSense is not approved yet. Hide reserved ad columns and in-article
+   slots so empty 250px and 600px rails do not leave a gap. The guide
+   (and other) ad markup is kept so slots can be shown again after
+   approval by removing this rule. Calculator pages stay ad-free. */
+.ad-col,
+.ad-inline {
+  display: none !important;
+}
+
 /* ---------- Top nav (site-wide, above the emergency bar's content) ---------- */
 
 .site-nav {
