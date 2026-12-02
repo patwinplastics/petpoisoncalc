@@ -55,7 +55,67 @@
     var m = (card.getAttribute('href') || '').match(/calculators\/([a-z-]+)\.html/);
     card.setAttribute('data-search', (card.textContent + ' ' + (m ? KEYWORDS[m[1]] || '' : '')).toLowerCase());
   });
-  var NO_MATCH = '<img class="no-results-mascot" src="./assets/mascot.svg?v=2026102003" width="88" height="64" alt="" /> No calculator matches yet. If your pet ate something toxic, call ASPCA Animal Poison Control at <a href="tel:8884264435">(888) 426-4435</a> or Pet Poison Helpline at <a href="tel:8557647661">(855) 764-7661</a>.';
+  // Guides and pages for things that have no calculator of their own (holiday plants, decorations,
+  // costs). Matching runs in this browser only; the typed text is never sent anywhere by this code.
+  var GUIDES = [
+    ['./guides/holiday-hazards-pets.html', 'Holiday Pet Hazards: Thanksgiving to New Year', 'holiday holidays christmas xmas tree tree water poinsettia mistletoe holly amaryllis tinsel ribbon string ornament ornaments decorations potpourri candle candles battery batteries turkey ham bone bones fat fruitcake thanksgiving new year gelt'],
+    ['./guides/halloween-candy-pets.html', 'My Dog Ate Halloween Candy', 'halloween candy wrapper wrappers glow stick glowstick glow sticks trick treat battery batteries'],
+    ['./guides/can-dogs-eat-cranberries.html', 'Can Dogs and Cats Eat Cranberries?', 'cranberry cranberries cranberry sauce dried cranberries craisins'],
+    ['./guides/pet-poison-control-cost.html', 'Pet Poison Control: Numbers, Cost, and When to Call', 'poison control phone number hotline helpline aspca cost fee price free call 888 855'],
+    ['./guides/pet-emergency-costs-insurance-telehealth.html', 'Pet Insurance, Emergency Vet Costs, and Vet Telehealth', 'insurance emergency vet cost costs bill price telehealth online vet'],
+    ['./pages/poison-proofing-checklist.html', 'Pet Poison-Proofing Checklist', 'prevent prevention pet proof proofing checklist fertilizer slug snail bait cabinet trash']
+  ];
+  GUIDES.forEach(function (g) { g.push((g[1] + ' ' + g[2]).toLowerCase().split(/[^a-z0-9]+/)); });
+  function guideHits(words) {
+    if (!words.length) { return []; }
+    return GUIDES.filter(function (g) {
+      return words.every(function (w) { return g[3].some(function (t) { return t.indexOf(w) === 0; }); });
+    }).slice(0, 3);
+  }
+  var css = document.createElement('style');
+  css.textContent = '.eat-nomatch{margin-top:var(--space-3);padding:var(--space-4);border:2px solid var(--color-error,#b42318);border-radius:var(--radius-md);background:var(--color-surface)}' +
+    '.eat-nomatch-title{font-weight:800;margin:0 0 var(--space-2)}.eat-nomatch p{margin:0 0 var(--space-3)}' +
+    '.eat-nomatch-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-3)}' +
+    '.eat-nomatch-actions a{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);border:2px solid var(--color-primary);font-weight:700;text-decoration:none}' +
+    '.eat-nomatch-actions a.primary{background:var(--color-primary);color:var(--color-text-inverse)}' +
+    '.eat-guides{margin:var(--space-2) 0 0}.eat-guides-label{font-weight:700;margin:0 0 var(--space-1)}.eat-guides ul{margin:0;padding-left:var(--space-5)}.eat-guides li{margin:var(--space-1) 0}.eat-guides a{font-weight:700}';
+  document.head.appendChild(css);
+  var ER_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('24 hour emergency vet');
+  function guideList(hits, label) {
+    var box = document.createElement('div'); box.className = 'eat-guides';
+    var l = document.createElement('p'); l.className = 'eat-guides-label'; l.textContent = label; box.appendChild(l);
+    var ul = document.createElement('ul');
+    hits.forEach(function (g) {
+      var li = document.createElement('li'); var a = document.createElement('a');
+      a.href = g[0]; a.textContent = g[1] + ' \u2192'; a.setAttribute('data-guide-hit', '1');
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul); return box;
+  }
+  // Shown when no calculator matches, so the search never dead-ends in an emergency.
+  function noMatchCard(q, hits) {
+    var box = document.createElement('div'); box.className = 'eat-nomatch'; box.setAttribute('role', 'alert');
+    var img = document.createElement('img'); img.className = 'no-results-mascot'; img.src = './assets/mascot.svg?v=2026102003'; img.width = 88; img.height = 64; img.alt = '';
+    box.appendChild(img);
+    var t = document.createElement('p'); t.className = 'eat-nomatch-title';
+    t.textContent = 'We do not have a calculator for \u201c' + q.slice(0, 60) + '\u201d yet.';
+    box.appendChild(t);
+    var p = document.createElement('p');
+    p.textContent = 'If you are not sure how dangerous it is, treat it as an emergency and call now. Have the package or label ready, plus your pet\u2019s weight and the time it happened.';
+    box.appendChild(p);
+    var acts = document.createElement('div'); acts.className = 'eat-nomatch-actions';
+    acts.innerHTML = '<a class="primary" href="tel:8884264435">Call ASPCA Poison Control (888) 426-4435</a>' +
+      '<a href="tel:8557647661">Call Pet Poison Helpline (855) 764-7661</a>' +
+      '<a href="' + ER_URL + '" target="_blank" rel="noopener noreferrer" data-er-vet="home-search">Find a 24/7 Emergency Vet Near Me</a>';
+    box.appendChild(acts);
+    var fee = document.createElement('p'); fee.className = 'field-hint'; fee.textContent = 'Both hotlines are open 24/7. A consultation fee may apply. The map link opens Google Maps; we never see your location.';
+    box.appendChild(fee);
+    if (hits.length) { box.appendChild(guideList(hits, 'These guides may help:')); }
+    var m = document.createElement('p'); m.style.margin = 'var(--space-3) 0 0';
+    m.innerHTML = '<a href="./pages/ate-several-things.html">Ate more than one thing? Check several at once &rarr;</a>';
+    box.appendChild(m);
+    return box;
+  }
   // Ambiguous words: when the query is exactly one of these, open the most common culprit first.
   var PREFER = { 'gum': 'xylitol', 'sugar free gum': 'xylitol', 'sugar-free gum': 'xylitol', 'mint': 'xylitol', 'mints': 'xylitol', 'candy': 'chocolate', 'brownie': 'chocolate', 'brownies': 'chocolate', 'cookie': 'chocolate', 'cookies': 'chocolate', 'rat poison': 'rat-poison', 'mouse poison': 'rat-poison', 'pill': 'ibuprofen', 'pills': 'ibuprofen' };
   var top = null;
@@ -80,15 +140,20 @@
       }
     });
     top = best;
+    var hits = guideHits(words);
+    topGuide = hits.length ? hits[0] : null;
     if (!q) {
       status.textContent = '';
     } else if (shown === 0) {
-      status.innerHTML = NO_MATCH;
+      status.textContent = '';
+      status.appendChild(noMatchCard(input.value.trim(), hits));
     } else {
       top.classList.add('is-top-match');
       status.textContent = 'Best match: ' + titleOf(top) + '. Press Check Risk to open it' + (shown > 1 ? ', or pick from the ' + shown + ' matches below.' : '.');
+      if (hits.length) { status.appendChild(guideList(hits, 'Also see:')); }
     }
   }
+  var topGuide = null;
   input.addEventListener('input', update);
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -103,11 +168,20 @@
       if (top) {
         track('home_search_go', { query: q.slice(0, 40).toLowerCase(), calculator: top.getAttribute('href') });
         window.location.href = top.getAttribute('href');
+      } else if (topGuide) {
+        track('home_search_guide_go', { guide: topGuide[0] });
+        window.location.href = topGuide[0];
       } else {
         track('home_search_no_match', { query: q.slice(0, 40).toLowerCase() });
+        var call = status.querySelector('.eat-nomatch-actions a');
+        if (call) { call.focus(); }
       }
     });
   }
+  status.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-guide-hit]') : null;
+    if (a) { track('home_search_guide_click', { guide: a.getAttribute('href') }); }
+  });
   Array.prototype.forEach.call(document.querySelectorAll('.eat-chip'), function (chip) {
     chip.addEventListener('click', function () { track('home_chip_click', { calculator: chip.getAttribute('href') }); });
   });
