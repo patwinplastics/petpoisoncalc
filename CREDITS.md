@@ -41,7 +41,7 @@ All photos are from Unsplash and used under the Unsplash License (https://unspla
 | assets/img/thumb-macadamia-240.webp | calculators/macadamia-nuts.html (small photo below the calculator) | [Duncan Kidd](https://unsplash.com/@we_the_royal) | https://unsplash.com/photos/white-and-brown-short-coated-dog-sitting-on-black-and-white-area-rug-sDBjzk7XFV4 |
 | assets/img/thumb-salt-240.webp | calculators/salt-ice-melt.html (small photo below the calculator) | [Juli Kosolapova](https://unsplash.com/@yuli_superson) | https://unsplash.com/photos/a-dog-wearing-a-sweater-standing-in-the-snow-xNrLwuXFjKI |
 | assets/img/thumb-thc-240.webp | calculators/marijuana-thc.html (small photo below the calculator) | [Max Nie](https://unsplash.com/@leitothemax) | https://unsplash.com/photos/a-fluffy-white-dog-sleeps-curled-on-a-cushion-Hq9Q4sccz0s |
-| assets/img/thumb-naproxen-240.webp | calculators/naproxen.html (small photo below the calculator) | [Nicholas Brownlow](https://unsplash.com/@nickbrownlow) | https://unsplash.com/photos/a-woman-kissing-her-dog-on-the-cheek-lx_KwA7hlLU |
+| assets/img/thumb-naproxen-240.webp | calculators/naproxen.html and calculators/carprofen.html (small photo below the calculator) | [Nicholas Brownlow](https://unsplash.com/@nickbrownlow) | https://unsplash.com/photos/a-woman-kissing-her-dog-on-the-cheek-lx_KwA7hlLU |
 | assets/img/thumb-nicotine-240.webp | calculators/nicotine.html (small photo below the calculator) | [Alvan Nee](https://unsplash.com/@alvannee) | https://unsplash.com/photos/two-happy-dogs-sit-in-front-of-yellow-flowers-gWNnnzho1ds |
 | assets/img/thumb-onion-240.webp | calculators/onions-garlic.html (small photo below the calculator) | [Caroline Badran](https://unsplash.com/@___atmos) | https://unsplash.com/photos/golden-retriever-in-a-stylish-kitchen-KQxVUH5UF18 |
 | assets/img/thumb-rat-240.webp | calculators/rat-poison.html (small photo below the calculator) | [Lotte Vollmuller](https://unsplash.com/@lottevollmuller) | https://unsplash.com/photos/a-dog-sitting-in-a-wheelbarrow-in-the-grass-pvibxXC54w4 |
@@ -65,6 +65,8 @@ These images were created with an AI image generator for PetPoisonCalc. They are
 | assets/img/card-*-160.webp | Homepage calculator cards | One substance thumbnail per calculator (17) |
 | assets/img/guide-cranberries-{600,1200}.webp and assets/img/guide-cranberries-og.jpg | guides/can-dogs-eat-cranberries.html (hero and Open Graph image) | A golden retriever looking at a bowl of fresh cranberries on a Thanksgiving table |
 | assets/img/card-caffeine-160.webp | index.html (calculator card) | Original hand-built SVG illustration of a coffee cup and beans |
+| assets/img/card-carprofen-160.webp | index.html (calculator card) | Original hand-built SVG illustration of chewable tablets and a pet prescription bottle |
+| assets/img/guide-carprofen-{600,1200}.webp | guides/dog-ate-carprofen.html | Hand-built HTML and CSS infographic of carprofen overdose signs over time |
 | assets/img/infographic-cranberries-{600,1200}.webp | guides/can-dogs-eat-cranberries.html | Infographic separating plain cranberries from risky mix-ins |
 
 assets/mascot.svg is an original hand-built SVG made for PetPoisonCalc.

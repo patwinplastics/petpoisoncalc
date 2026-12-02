@@ -47,6 +47,7 @@
     'vitamin-d': 'vitamin d vitamin d3 d2 cholecalciferol supplement multivitamin gummy gummies softgel drops calcium calcipotriene calcitriol psoriasis cream dovonex',
     'iron': 'iron pill iron supplement ferrous sulfate fumarate gluconate prenatal vitamin multivitamin anemia oxygen absorber',
     'adhd-medication': 'adhd add adderall vyvanse ritalin concerta focalin dexedrine amphetamine methylphenidate stimulant prescription pill medicine',
+    'carprofen': 'carprofen rimadyl novox vetprofen carprieve rovera levafen quellin dog arthritis pain pill chewable chew nsaid prescription vet medicine joint',
     'sago-palm': 'sago palm cycad cycas coontie cardboard palm plant seed nut houseplant'
   };
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.calc-picker-card'));
