@@ -60,6 +60,7 @@
   // costs). Matching runs in this browser only; the typed text is never sent anywhere by this code.
   var GUIDES = [
     ['./guides/holiday-hazards-pets.html', 'Holiday Pet Hazards: Thanksgiving to New Year', 'holiday holidays christmas xmas tree tree water poinsettia mistletoe holly amaryllis tinsel ribbon string ornament ornaments decorations potpourri candle candles battery batteries turkey ham bone bones fat fruitcake thanksgiving new year gelt'],
+    ['./guides/valentines-day-pet-hazards.html', "Valentine's Day Pet Hazards", 'valentine valentines valentine\'s day roses rose flowers flower bouquet tulip tulips baby breath candy box chocolates heart wine champagne gift gifts'],
     ['./guides/halloween-candy-pets.html', 'My Dog Ate Halloween Candy', 'halloween candy wrapper wrappers glow stick glowstick glow sticks trick treat battery batteries'],
     ['./guides/can-dogs-eat-cranberries.html', 'Can Dogs and Cats Eat Cranberries?', 'cranberry cranberries cranberry sauce dried cranberries craisins'],
     ['./guides/pet-poison-control-cost.html', 'Pet Poison Control: Numbers, Cost, and When to Call', 'poison control phone number hotline helpline aspca cost fee price free call 888 855'],
