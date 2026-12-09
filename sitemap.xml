@@ -410,7 +410,7 @@
   </url>
   <url>
     <loc>https://petpoisoncalc.com/pages/advertise.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -422,6 +422,12 @@
   </url>
   <url>
     <loc>https://petpoisoncalc.com/guides/dog-ate-vicks-vaporub.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petpoisoncalc.com/guides/valentines-day-pet-hazards.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
