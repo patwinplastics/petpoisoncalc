@@ -48,7 +48,8 @@
     'iron': 'iron pill iron supplement ferrous sulfate fumarate gluconate prenatal vitamin multivitamin anemia oxygen absorber',
     'adhd-medication': 'adhd add adderall vyvanse ritalin concerta focalin dexedrine amphetamine methylphenidate stimulant prescription pill medicine',
     'carprofen': 'carprofen rimadyl novox vetprofen carprieve rovera levafen quellin dog arthritis pain pill chewable chew nsaid prescription vet medicine joint',
-    'sago-palm': 'sago palm cycad cycas coontie cardboard palm plant seed nut houseplant'
+    'sago-palm': 'sago palm cycad cycas coontie cardboard palm plant seed nut houseplant',
+    'camphor': 'camphor vicks vaporub vapor rub vapo rub vapo-rub chest rub tiger balm campho-phenique camphophenique carmex menthol eucalyptus balm ointment liniment muscle rub arthritis rub cold cough congestion'
   };
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.calc-picker-card'));
   cards.forEach(function (card) {
