@@ -47,6 +47,11 @@
       var callLines = window.PetPoisonCalcCallLines();
       if (callLines.length) { lines.push(''); lines.push('Poison control:'); callLines.forEach(function (l) { lines.push('- ' + clean(l)); }); }
     }
+    // Optional signs log from symptom-log.js (kept on this device only)
+    if (typeof window.PetPoisonCalcSignLines === 'function') {
+      var signLines = window.PetPoisonCalcSignLines();
+      if (signLines.length) { lines.push(''); lines.push('Signs noticed:'); signLines.forEach(function (l) { lines.push('- ' + clean(l)); }); }
+    }
     // Custom-strength inputs that sit outside a field group
     form.querySelectorAll('[id^="customMgWrap"]').forEach(function (w) {
       var inp = w.querySelector('input');

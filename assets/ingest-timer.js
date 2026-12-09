@@ -149,6 +149,10 @@
   setInterval(function () { if (state && !state.unsure) { render(); } }, 20000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { render(); } });
 
+  // Used by symptom-log.js to show how long after eating a sign started.
+  window.PetPoisonCalcIngestTime = function () {
+    return state && !state.unsure && typeof state.t === 'number' ? { t: state.t, atLeast: !!state.atLeast } : null;
+  };
   // Used by share-result.js so the copied or shared summary includes the time.
   window.PetPoisonCalcIngestLine = function () {
     if (!state) { return ''; }
