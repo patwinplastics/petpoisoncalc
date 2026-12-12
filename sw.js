@@ -6,11 +6,13 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026120904';
+var VERSION = 'ppc-2026121201';
 var PRECACHE = [
   '/',
   '/guides/index.html',
   '/pages/poison-proofing-checklist.html',
+  '/assets/img/photo-checklist-kitchen-600.webp',
+  '/assets/img/photo-checklist-kitchen-1200.webp',
   '/pages/medical-disclaimer.html',
   '/pages/privacy.html',
   '/pages/ate-several-things.html',
