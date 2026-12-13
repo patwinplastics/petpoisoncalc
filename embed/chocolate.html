@@ -17,7 +17,7 @@
   <p class="back-link" id="backToPicker" hidden><a id="backToPickerLink" href="index.html">All toxins</a></p>
   <h1>Did your dog eat chocolate?</h1>
   <p class="hotline">Happening now? Call your vet, <a href="tel:8884264435">ASPCA Animal Poison Control (888) 426-4435</a>, or <a href="tel:8557647661">Pet Poison Helpline (855) 764-7661</a>. Fees may apply.</p>
-  <p class="lede">Estimate how urgently your dog needs help after eating chocolate, including cookies and brownies. This cannot rule out risk.</p>
+  <p class="lede">Estimate how urgently your dog needs help after eating chocolate, including cookies, Oreos, and brownies. This cannot rule out risk.</p>
 
   <form id="calcForm" method="post" action="chocolate.html" novalidate>
     <div class="field-group">
@@ -46,7 +46,7 @@
           </button>
           <button type="button" class="seg-btn" id="modeCookie" aria-pressed="false">
             <strong>Cookies with chocolate</strong>
-            <span>Chocolate chip, s'mores, sandwich, dipped, or brownie</span>
+            <span>Chocolate chip, Oreos, s'mores, dipped, or brownie</span>
           </button>
         </div>
       </div>
@@ -68,8 +68,8 @@
               <span>Cocoa plus chips, counted as dark</span>
             </button>
             <button type="button" class="seg-btn cookie-type" data-v="sandwich" aria-pressed="false">
-              <strong>Cream-filled sandwich cookie</strong>
-              <span>Chocolate wafers with creme filling</span>
+              <strong>Oreo / sandwich cookie</strong>
+              <span>Regular, Double Stuf, or mini</span>
             </button>
             <button type="button" class="seg-btn cookie-type" data-v="dipped" aria-pressed="false">
               <strong>Chocolate-dipped or fudge-covered</strong>
@@ -91,19 +91,19 @@
           <div class="seg-group cols-2" role="group" aria-label="Cookie size">
             <button type="button" class="seg-btn cookie-size" data-v="small" aria-pressed="false">
               <strong>Small</strong>
-              <span>Mini, or a smaller packaged cookie</span>
+              <span class="size-hint" data-default="Mini, or a smaller packaged cookie" data-sandwich="Mini Oreo">Mini, or a smaller packaged cookie</span>
             </button>
             <button type="button" class="seg-btn cookie-size" data-v="regular" aria-pressed="true">
               <strong>Regular</strong>
-              <span>Homemade tablespoon cookie, about 2-1/4 inch</span>
+              <span class="size-hint" data-default="Homemade tablespoon cookie, about 2-1/4 inch" data-sandwich="Regular Oreo or Double Stuf">Homemade tablespoon cookie, about 2-1/4 inch</span>
             </button>
             <button type="button" class="seg-btn cookie-size" data-v="large" aria-pressed="false">
               <strong>Large / bakery</strong>
-              <span>Cafe cookie, or a 1/4-cup scoop</span>
+              <span class="size-hint" data-default="Cafe cookie, or a 1/4-cup scoop" data-sandwich="Much larger than a regular Oreo">Cafe cookie, or a 1/4-cup scoop</span>
             </button>
             <button type="button" class="seg-btn cookie-size" data-v="unsure" aria-pressed="false">
               <strong>I'm not sure</strong>
-              <span>Counted as large / bakery</span>
+              <span class="size-hint" data-default="Counted as large / bakery" data-sandwich="Counted as large / bakery">Counted as large / bakery</span>
             </button>
           </div>
         </div>
@@ -119,6 +119,7 @@
           <p class="field-hint" id="cookieEstimate">Each regular chocolate chip cookie is counted as 6 g of dark chocolate.</p>
           <p class="field-hint">If you know the chocolate weight, use the chocolate option instead. If the cookie is sugar-free, also check the <a class="js-keep-theme" href="xylitol.html">xylitol calculator</a>.</p>
           <p class="field-hint" id="smoresHint" hidden>For s'mores cookies, chocolate is the concern. Graham cracker and marshmallow are not sources of theobromine.</p>
+          <p class="field-hint" id="sandwichHint" hidden>Small is a mini Oreo (counted as 2 g of dark chocolate). Regular is a regular Oreo or Double Stuf (counted as 3 g). Double Stuf adds creme filling, which adds fat and can upset the stomach. The chocolate wafers are close to a regular Oreo, and this figure already rounds the USDA FoodData Central theobromine value up. Choose Large / bakery (11 g) or I'm not sure when the cookie is much larger or you do not know the size. If it is sugar-free, also check the <a class="js-keep-theme" href="xylitol.html">xylitol calculator</a>.</p>
           <p class="error-msg" id="cookieCountError" role="alert">Enter how many cookies, greater than 0.</p>
         </div>
       </div>

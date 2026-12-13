@@ -24,7 +24,7 @@
   }
   // Extra search words so common product and brand names find the right card.
   var KEYWORDS = {
-    'chocolate': 'cocoa brownie candy bar baking dark milk halloween trick treat christmas holiday fudge gelt cookie',
+    'chocolate': 'cocoa brownie candy bar baking dark milk halloween trick treat christmas holiday fudge gelt cookie cookies oreo oreos chip sandwich chocolate',
     'grapes-raisins': 'raisin currant sultana trail mix fruit fruitcake stollen mince pie christmas',
     'xylitol': 'gum sugar-free mint peanut butter birch sugar candy',
     'onions-garlic': 'onion garlic leek chive shallot powder allium',
@@ -119,7 +119,7 @@
     return box;
   }
   // Ambiguous words: when the query is exactly one of these, open the most common culprit first.
-  var PREFER = { 'gum': 'xylitol', 'sugar free gum': 'xylitol', 'sugar-free gum': 'xylitol', 'mint': 'xylitol', 'mints': 'xylitol', 'candy': 'chocolate', 'brownie': 'chocolate', 'brownies': 'chocolate', 'cookie': 'chocolate', 'cookies': 'chocolate', 'rat poison': 'rat-poison', 'mouse poison': 'rat-poison', 'pill': 'ibuprofen', 'pills': 'ibuprofen' };
+  var PREFER = { 'gum': 'xylitol', 'sugar free gum': 'xylitol', 'sugar-free gum': 'xylitol', 'mint': 'xylitol', 'mints': 'xylitol', 'candy': 'chocolate', 'brownie': 'chocolate', 'brownies': 'chocolate', 'cookie': 'chocolate', 'cookies': 'chocolate', 'oreo': 'chocolate', 'oreos': 'chocolate', 'chocolate chip': 'chocolate', 'sandwich cookie': 'chocolate', 'rat poison': 'rat-poison', 'mouse poison': 'rat-poison', 'pill': 'ibuprofen', 'pills': 'ibuprofen' };
   var top = null;
   function titleOf(card) { var h = card.querySelector('h3'); return h ? h.textContent.trim() : ''; }
   // Filter the cards and pick the best match: a hit in the card title beats a keyword-only hit.

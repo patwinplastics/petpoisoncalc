@@ -112,18 +112,30 @@
     // Large: 8.318 * 3.75 = 31.193 g, rounded up to 32 g.
     double: { type: 'dark', small: 6, regular: 9, large: 32 },
 
-    // Cream-filled chocolate sandwich cookie, counted as dark.
+    // Oreo / cream-filled chocolate sandwich cookie, counted as dark.
     // USDA SR Legacy FDC 172718, "Cookies, chocolate sandwich, with
     // creme filling, regular": 184 mg theobromine per 100 g (MyFoodData
     // lists 66.2 mg in a 36 g serving of 3 cookies). One regular
-    // cookie is 12 g: 66.2/3 = 22.067 mg theobromine / 8.1 = 2.724 g
-    // dark-equivalent, rounded up to 3 g.
-    // Small: 12 g * 0.625 = 7.5 g cookie, 13.792 mg / 8.1 = 1.703 g,
-    // rounded up to 2 g.
-    // Large: 12 g * 3.75 = 45 g cookie, 82.75 mg / 8.1 = 10.216 g,
-    // rounded up to 11 g. No published bakery sandwich yield was
-    // found, so large uses the same 3.75 size ratio as chocolate
-    // chip cookies.
+    // cookie is 12 g.
+    //   66.2 / 3 = 22.0667 mg theobromine
+    //   22.0667 / 8.1 = 2.7243 g dark-equivalent, rounded up to 3 g.
+    // A packaged regular Oreo is about 11 g, so the USDA 12 g cookie
+    // is already a little heavier, and rounding 2.7243 up to 3 g
+    // keeps the estimate above that published figure.
+    // Mini (small ratio 0.625): 12 * 0.625 = 7.5 g cookie,
+    //   22.0667 * 0.625 = 13.7917 mg / 8.1 = 1.7027 g, rounded up
+    //   to 2 g. Packaged mini Oreos are lighter than 7.5 g, so 2 g
+    //   stays above that weight.
+    // Double Stuf keeps the regular 3 g figure. The extra filling is
+    // creme (fat and sugar), not a meaningful theobromine source, and
+    // the chocolate wafers are close to a regular Oreo. Applying the
+    // USDA density to a heavier whole cookie would count creme as if
+    // it were chocolate. The regular figure is already rounded up
+    // from 2.7243 g. Helper copy says to use Large when the cookie is
+    // much bigger than a regular Oreo, or when the size is unknown.
+    // Large (3.75 size ratio, same as chocolate chip; no published
+    // bakery sandwich yield was found):
+    //   22.0667 * 3.75 = 82.750 mg / 8.1 = 10.2160 g, rounded up to 11 g.
     sandwich: { type: 'dark', small: 2, regular: 3, large: 11 },
 
     // Chocolate-dipped or fudge-covered cookie, counted as dark.
@@ -170,7 +182,7 @@
     chip: 'chocolate chip cookie',
     smores: "s'mores cookie",
     double: 'double chocolate cookie',
-    sandwich: 'cream-filled chocolate sandwich cookie',
+    sandwich: 'Oreo or sandwich cookie',
     dipped: 'chocolate-dipped or fudge-covered cookie',
     brownie: 'brownie',
     unsure: 'cookie (highest reasonable estimate)'
@@ -275,6 +287,14 @@
     };
   }
 
+  function cookieNoun(count) {
+    if (state.cookieType === 'sandwich') {
+      return count === 1 ? 'Oreo or sandwich cookie' : 'Oreos or sandwich cookies';
+    }
+    var label = COOKIE_LABELS[state.cookieType] || COOKIE_LABELS.unsure;
+    return count === 1 ? label : label + 's';
+  }
+
   function typeWord(type) {
     if (type === 'baking') return 'baking / unsweetened chocolate';
     if (type === 'dark') return 'dark chocolate';
@@ -283,6 +303,18 @@
   }
 
   var smoresHint = document.getElementById('smoresHint');
+  var sandwichHint = document.getElementById('sandwichHint');
+
+  function syncCookieHints() {
+    if (smoresHint) smoresHint.hidden = state.cookieType !== 'smores';
+    if (sandwichHint) sandwichHint.hidden = state.cookieType !== 'sandwich';
+    var sandwich = state.cookieType === 'sandwich';
+    var hints = document.querySelectorAll('.cookie-size .size-hint');
+    Array.prototype.forEach.call(hints, function (el) {
+      var next = sandwich ? el.getAttribute('data-sandwich') : el.getAttribute('data-default');
+      if (next) el.textContent = next;
+    });
+  }
 
   function updateCookieEstimate() {
     if (!cookieEstimate) return;
@@ -300,7 +332,7 @@
         COOKIE_LABELS[state.cookieType] + ' is counted as ' + each + ' g of ' +
         typeName + '.';
     }
-    if (smoresHint) smoresHint.hidden = state.cookieType !== 'smores';
+    syncCookieHints();
   }
 
   function setInputMode(mode) {
@@ -500,8 +532,7 @@
       chocolateType = data.type;
       amountRaw = data.gramsEach * count;
       amountUnit = 'g';
-      var countLabel = count === 1 ? '1 ' + SIZE_LABELS[state.cookieSize] + ' ' + COOKIE_LABELS[state.cookieType] :
-        count + ' ' + SIZE_LABELS[state.cookieSize] + ' ' + COOKIE_LABELS[state.cookieType] + 's';
+      var countLabel = count + ' ' + SIZE_LABELS[state.cookieSize] + ' ' + cookieNoun(count);
       if (state.cookieType === 'unsure') {
         countLabel = count === 1 ? '1 cookie, using the highest reasonable estimate' :
           count + ' cookies, using the highest reasonable estimate';
@@ -535,13 +566,25 @@
     renderResults(calc);
   });
 
+  function selectSeg(selector, key, value) {
+    state[key] = value;
+    var buttons = document.querySelectorAll(selector);
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-v') === value ? 'true' : 'false');
+    });
+  }
+
   function applyCookiesHash() {
-    if (location.hash === '#cookies') {
-      setInputMode('cookie');
-      var el = document.getElementById('cookies');
-      if (el && el.scrollIntoView) {
-        el.scrollIntoView({ block: 'start' });
-      }
+    var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (hash !== 'cookies' && hash !== 'oreos') return;
+    setInputMode('cookie');
+    if (hash === 'oreos') {
+      selectSeg('.cookie-type', 'cookieType', 'sandwich');
+      updateCookieEstimate();
+    }
+    var el = document.getElementById('cookies');
+    if (el && el.scrollIntoView) {
+      el.scrollIntoView({ block: 'start' });
     }
   }
   setInputMode('chocolate');
