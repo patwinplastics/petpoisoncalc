@@ -30,7 +30,7 @@ All photos are from Unsplash and used under the Unsplash License (https://unspla
 | assets/img/guide-guides-{600,1200}.webp | guides/index.html | [Jordan Heinz](https://unsplash.com/@so1arsp4rq) | https://unsplash.com/photos/happy-man-embracing-his-small-dog-on-lush-green-grass-5H_OvTW8Hio |
 | assets/img/guide-antifreeze-{600,1200}.webp | guides/pet-ate-antifreeze.html | [Barnabas Davoti](https://unsplash.com/@davotibarna) | https://unsplash.com/photos/a-golden-retriever-with-a-ball-in-the-snow-PHoOOqz1z88 |
 | assets/img/guide-salt-{600,1200}.webp | guides/pet-ate-ice-melt-salt.html | [Juli Kosolapova](https://unsplash.com/@yuli_superson) | https://unsplash.com/photos/a-dog-wearing-a-sweater-standing-in-the-snow-xNrLwuXFjKI |
-| assets/img/thumb-acet-240.webp | calculators/acetaminophen.html (small photo below the calculator) | [Alec Favale](https://unsplash.com/@alecfavale) | https://unsplash.com/photos/dog-and-cat-resting-together-Ivzo69e18nk |
+| assets/img/thumb-acet-240.webp | calculators/acetaminophen.html and calculators/essential-oils.html (small photo below the calculator) | [Alec Favale](https://unsplash.com/@alecfavale) | https://unsplash.com/photos/dog-and-cat-resting-together-Ivzo69e18nk |
 | assets/img/thumb-antifreeze-240.webp | calculators/antifreeze.html (small photo below the calculator) | [Barnabas Davoti](https://unsplash.com/@davotibarna) | https://unsplash.com/photos/a-golden-retriever-with-a-ball-in-the-snow-PHoOOqz1z88 |
 | assets/img/thumb-aspirin-240.webp | calculators/aspirin.html (small photo below the calculator) | [Nick van der Vegt](https://unsplash.com/@nick_vandervegt) | https://unsplash.com/photos/golden-retriever-puppy-lying-on-floor-aPvB8KMIh5w |
 | assets/img/thumb-brom-240.webp | calculators/bromethalin.html (small photo below the calculator) | [Xan Griffin](https://unsplash.com/@xangriffin) | https://unsplash.com/photos/man-sitting-beside-dog-UCFgM_AojFg |
@@ -69,6 +69,8 @@ These images were created with an AI image generator for PetPoisonCalc. They are
 | assets/img/guide-carprofen-{600,1200}.webp | guides/dog-ate-carprofen.html | Hand-built HTML and CSS infographic of carprofen overdose signs over time |
 | assets/img/card-camphor-160.webp | index.html (calculator card) | Original hand-built SVG illustration of a generic blue chest rub jar and a eucalyptus leaf |
 | assets/img/guide-camphor-{600,1200}.webp | guides/dog-ate-vicks-vaporub.html | Hand-built HTML and CSS infographic of camphor content in common rubs, early signs, and what to do |
+| assets/img/card-essential-oils-160.webp | index.html (calculator card) | Original hand-built SVG illustration of a generic amber dropper bottle, an oil drop, and a leaf |
+| assets/img/guide-essential-oils-{600,1200}.webp | guides/essential-oils-toxic-to-cats-dogs.html | Hand-built HTML and CSS infographic of essential oils known to poison cats and dogs and what to do |
 | assets/img/guide-valentines-{600,1200}.webp | guides/valentines-day-pet-hazards.html | Hand-built HTML and CSS infographic of Valentine's Day hazards for pets and which calculator to use |
 | assets/img/infographic-cranberries-{600,1200}.webp | guides/can-dogs-eat-cranberries.html | Infographic separating plain cranberries from risky mix-ins |
 
