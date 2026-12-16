@@ -6,7 +6,7 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026121501';
+var VERSION = 'ppc-2026121601';
 var PRECACHE = [
   '/',
   '/guides/index.html',
@@ -65,6 +65,7 @@ var PRECACHE = [
   '/calculators/caffeine.html',
   '/calculators/carprofen.html',
   '/calculators/camphor.html',
+  '/calculators/essential-oils.html',
   '/calculators/xylitol.html',
   '/calculators/acetaminophen.js',
   '/calculators/antifreeze.js',
@@ -91,6 +92,7 @@ var PRECACHE = [
   '/calculators/caffeine.js',
   '/calculators/carprofen.js',
   '/calculators/camphor.js',
+  '/calculators/essential-oils.js',
   '/calculators/xylitol.js',
   '/assets/img/thumb-acet-240.webp',
   '/assets/img/thumb-antifreeze-240.webp',
@@ -130,6 +132,7 @@ var PRECACHE = [
   '/assets/img/card-caffeine-160.webp',
   '/assets/img/card-carprofen-160.webp',
   '/assets/img/card-camphor-160.webp',
+  '/assets/img/card-essential-oils-160.webp',
   '/assets/img/card-onion-160.webp',
   '/assets/img/card-macadamia-160.webp',
   '/assets/img/card-thc-160.webp',
