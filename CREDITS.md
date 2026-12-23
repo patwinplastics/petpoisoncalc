@@ -73,6 +73,7 @@ These images were created with an AI image generator for PetPoisonCalc. They are
 | assets/img/guide-essential-oils-{600,1200}.webp | guides/essential-oils-toxic-to-cats-dogs.html | Hand-built HTML and CSS infographic of essential oils known to poison cats and dogs and what to do |
 | assets/img/guide-super-bowl-{600,1200}.webp | guides/super-bowl-party-pet-hazards.html | Hand-built HTML and CSS infographic of game day party hazards for pets and which calculator to use |
 | assets/img/guide-valentines-{600,1200}.webp | guides/valentines-day-pet-hazards.html | Hand-built HTML and CSS infographic of Valentine's Day hazards for pets and which calculator to use |
+| assets/img/guide-easter-{600,1200}.webp | guides/easter-spring-pet-hazards.html | Hand-built HTML and CSS infographic of Easter and spring hazards for pets and which calculator to use |
 | assets/img/infographic-cranberries-{600,1200}.webp | guides/can-dogs-eat-cranberries.html | Infographic separating plain cranberries from risky mix-ins |
 
 assets/mascot.svg is an original hand-built SVG made for PetPoisonCalc.
