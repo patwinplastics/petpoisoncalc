@@ -16,6 +16,8 @@ var PRECACHE = [
   '/pages/medical-disclaimer.html',
   '/pages/privacy.html',
   '/pages/ate-several-things.html',
+  '/pages/brand-lookup.html',
+  '/assets/brand-lookup.js',
   '/404.html',
   '/base.css',
   '/style.css',
