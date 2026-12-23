@@ -34,7 +34,8 @@
     ['sago-palm', 'Sago palm (any part)', 1, 1],
     ['carprofen', 'Carprofen dog pain pills (Rimadyl, Novox, Vetprofen)', 1, 1],
     ['camphor', 'Vicks VapoRub, Tiger Balm, or other camphor rub', 1, 1],
-    ['essential-oils', 'Essential oils (tea tree, wintergreen, pennyroyal, diffuser)', 1, 1]
+    ['essential-oils', 'Essential oils (tea tree, wintergreen, pennyroyal, diffuser)', 1, 1],
+    ['ivermectin', 'Ivermectin (horse paste, livestock wormer, Heartgard)', 1, 1]
   ];
   var NO_WEIGHT = { 'lily-cats': 1, 'rat-poison': 1, 'bread-dough': 1, 'sago-palm': 1 };
   var PAIN = { ibuprofen: 1, naproxen: 1, aspirin: 1, acetaminophen: 1, carprofen: 1 };
