@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://petpoisoncalc.com/pages/advertise.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://petpoisoncalc.com/guides/valentines-day-pet-hazards.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -452,7 +452,13 @@
   </url>
   <url>
     <loc>https://petpoisoncalc.com/guides/super-bowl-party-pet-hazards.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petpoisoncalc.com/guides/easter-spring-pet-hazards.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
