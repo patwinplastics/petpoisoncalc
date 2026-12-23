@@ -85,7 +85,9 @@
     if (open) { render(); }
   });
   if (!fixedSpecies) {
-    [spDog, spCat].forEach(function (b) {
+    var spDogNormal = document.getElementById('spDogNormal');
+    [spDog, spDogNormal, spCat].forEach(function (b) {
+      if (!b) { return; }
       b.addEventListener('click', function () {
         if (picked && picked.indexOf(species()) !== 0) { picked = null; status.textContent = ''; }
         if (!panel.hidden) { render(); }

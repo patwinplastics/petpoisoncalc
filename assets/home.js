@@ -50,7 +50,8 @@
     'carprofen': 'carprofen rimadyl novox vetprofen carprieve rovera levafen quellin dog arthritis pain pill chewable chew nsaid prescription vet medicine joint',
     'sago-palm': 'sago palm cycad cycas coontie cardboard palm plant seed nut houseplant',
     'camphor': 'camphor vicks vaporub vapor rub vapo rub vapo-rub chest rub tiger balm campho-phenique camphophenique carmex menthol eucalyptus balm ointment liniment muscle rub arthritis rub cold cough congestion',
-    'essential-oils': 'essential oil oils tea tree oil melaleuca ti tree wintergreen sweet birch methyl salicylate pennyroyal eucalyptus peppermint mint pine cinnamon cassia clove citrus limonene orange lemon ylang lavender diffuser reed diffuser aromatherapy oil burner potpourri natural flea remedy cat'
+    'essential-oils': 'essential oil oils tea tree oil melaleuca ti tree wintergreen sweet birch methyl salicylate pennyroyal eucalyptus peppermint mint pine cinnamon cassia clove citrus limonene orange lemon ylang lavender diffuser reed diffuser aromatherapy oil burner potpourri natural flea remedy cat',
+    'ivermectin': 'ivermectin heartgard zimecterin duramectin bimectin ivomec horse paste dewormer wormer horse poop mdr1 collie avermectin heartworm equell herding australian shepherd sheltie'
   };
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.calc-picker-card'));
   cards.forEach(function (card) {
