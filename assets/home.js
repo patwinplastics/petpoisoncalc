@@ -24,24 +24,24 @@
   }
   // Extra search words so common product and brand names find the right card.
   var KEYWORDS = {
-    'chocolate': 'cocoa brownie candy bar baking dark milk halloween trick treat christmas holiday fudge gelt cookie cookies oreo oreos chip sandwich chocolate',
+    'chocolate': 'cocoa brownie candy bar baking dark milk halloween trick treat christmas holiday fudge gelt cookie cookies oreo oreos chip sandwich chocolate hershey hersheys reese reeses m&m m&ms',
     'grapes-raisins': 'raisin currant sultana trail mix fruit fruitcake stollen mince pie christmas',
-    'xylitol': 'gum sugar-free mint peanut butter birch sugar candy',
+    'xylitol': 'gum sugar-free mint peanut butter birch sugar candy trident ice breakers icebreakers orbit mentos pur extra',
     'onions-garlic': 'onion garlic leek chive shallot powder allium',
     'ibuprofen': 'advil motrin nsaid pain pill medicine',
     'naproxen': 'aleve naprosyn anaprox midol naproxen sodium nsaid pain pill medicine',
     'aspirin': 'bayer bufferin ecotrin excedrin baby low-dose 81 acetylsalicylic salicylate nsaid pain pill medicine cat',
     'marijuana-thc': 'weed cannabis pot edible gummy thc cbd brownie',
     'lily-cats': 'lily lilies flower plant pollen vase cat daylily easter bouquet christmas holiday',
-    'acetaminophen': 'tylenol paracetamol pain pill medicine cold flu cat',
+    'acetaminophen': 'tylenol paracetamol pain pill medicine cold flu cat nyquil dayquil excedrin',
     'macadamia-nuts': 'nut nuts cookie',
-    'rat-poison': 'mouse rodent bait rodenticide d-con bromethalin warfarin',
-    'nicotine': 'cigarette butt cigar tobacco smoking vape vaping e-cigarette e-liquid juul pod gum lozenge patch pouch zyn snuff chew',
-    'bromethalin': 'rat mouse poison rodent bait block pellet rodenticide tomcat',
+    'rat-poison': 'mouse rodent bait rodenticide d-con dcon bromethalin warfarin tomcat',
+    'nicotine': 'cigarette butt cigar tobacco smoking vape vaping e-cigarette e-liquid juul pod gum lozenge patch pouch zyn velo on! rogue snuff chew nicorette',
+    'bromethalin': 'rat mouse poison rodent bait block pellet rodenticide tomcat d-con',
     'grapes-raisins-cat': 'grape raisin currant sultana fruit kitten',
-    'antifreeze': 'coolant radiator ethylene glycol engine car garage puddle leak drip snow globe brake fluid de-icer deicer winter prestone cabin toilet rv',
+    'antifreeze': 'coolant radiator ethylene glycol engine car garage puddle leak drip snow globe brake fluid de-icer deicer winter prestone peak cabin toilet rv',
     'caffeine': 'coffee espresso coffee grounds coffee beans k-cup pod tea energy drink red bull monster redbull pre-workout preworkout caffeine pill no-doz vivarin diet pill guarana soda cola mocha latte matcha green tea black tea stimulant methylxanthine',
-    'salt-ice-melt': 'salt rock salt ice melt icemelt ice-melt de-icer deicer sidewalk driveway snow winter paws calcium chloride magnesium chloride potassium chloride urea halite sea salt kosher table salt dough ornament playdough play-doh play dough christmas craft',
+    'salt-ice-melt': 'salt rock salt ice melt icemelt ice-melt de-icer deicer sidewalk driveway snow winter paws calcium chloride magnesium chloride potassium chloride urea halite sea salt kosher table salt dough ornament playdough play-doh play dough christmas craft morton safe paw',
     'alcohol': 'alcohol beer wine liquor vodka rum whiskey tequila gin cocktail eggnog punch margarita ethanol booze drunk hand sanitizer purell mouthwash listerine vanilla extract',
     'bread-dough': 'bread dough raw dough yeast pizza dough roll rolls sourdough starter proofing rising bake baking',
     'vitamin-d': 'vitamin d vitamin d3 d2 cholecalciferol supplement multivitamin gummy gummies softgel drops calcium calcipotriene calcitriol psoriasis cream dovonex',
@@ -67,7 +67,8 @@
     ['./guides/can-dogs-eat-cranberries.html', 'Can Dogs and Cats Eat Cranberries?', 'cranberry cranberries cranberry sauce dried cranberries craisins'],
     ['./guides/pet-poison-control-cost.html', 'Pet Poison Control: Numbers, Cost, and When to Call', 'poison control phone number hotline helpline aspca cost fee price free call 888 855'],
     ['./guides/pet-emergency-costs-insurance-telehealth.html', 'Pet Insurance, Emergency Vet Costs, and Vet Telehealth', 'insurance emergency vet cost costs bill price telehealth online vet'],
-    ['./pages/poison-proofing-checklist.html', 'Pet Poison-Proofing Checklist', 'prevent prevention pet proof proofing checklist fertilizer slug snail bait cabinet trash']
+    ['./pages/poison-proofing-checklist.html', 'Pet Poison-Proofing Checklist', 'prevent prevention pet proof proofing checklist fertilizer slug snail bait cabinet trash'],
+    ['./pages/brand-lookup.html', 'Brand and Product Lookup', 'brand brands lookup product products wrapper box advil zyn tomcat tylenol']
   ];
   GUIDES.forEach(function (g) { g.push((g[1] + ' ' + g[2]).toLowerCase().split(/[^a-z0-9]+/)); });
   function guideHits(words) {
@@ -115,6 +116,9 @@
     var fee = document.createElement('p'); fee.className = 'field-hint'; fee.textContent = 'Both hotlines are open 24/7. A consultation fee may apply. The map link opens Google Maps; we never see your location.';
     box.appendChild(fee);
     if (hits.length) { box.appendChild(guideList(hits, 'These guides may help:')); }
+    var brand = document.createElement('p'); brand.style.margin = 'var(--space-3) 0 0';
+    brand.innerHTML = '<a href="./pages/brand-lookup.html">Searching a brand name? Try Brand Lookup &rarr;</a>';
+    box.appendChild(brand);
     var m = document.createElement('p'); m.style.margin = 'var(--space-3) 0 0';
     m.innerHTML = '<a href="./pages/ate-several-things.html">Ate more than one thing? Check several at once &rarr;</a>';
     box.appendChild(m);
