@@ -51,7 +51,9 @@
     'sago-palm': 'sago palm cycad cycas coontie cardboard palm plant seed nut houseplant',
     'camphor': 'camphor vicks vaporub vapor rub vapo rub vapo-rub chest rub tiger balm campho-phenique camphophenique carmex menthol eucalyptus balm ointment liniment muscle rub arthritis rub cold cough congestion',
     'essential-oils': 'essential oil oils tea tree oil melaleuca ti tree wintergreen sweet birch methyl salicylate pennyroyal eucalyptus peppermint mint pine cinnamon cassia clove citrus limonene orange lemon ylang lavender diffuser reed diffuser aromatherapy oil burner potpourri natural flea remedy cat',
-    'ivermectin': 'ivermectin heartgard zimecterin duramectin bimectin ivomec horse paste dewormer wormer horse poop mdr1 collie avermectin heartworm equell herding australian shepherd sheltie'
+    'ivermectin': 'ivermectin heartgard zimecterin duramectin bimectin ivomec horse paste dewormer wormer horse poop mdr1 collie avermectin heartworm equell herding australian shepherd sheltie',
+    'nutmeg': 'nutmeg spice eggnog pumpkin pie myristicin whole nutmeg ground nutmeg holiday baking',
+    'cinnamon': 'cinnamon cassia cinnamon roll rolls powder stick sticks pumpkin spice oil'
   };
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.calc-picker-card'));
   cards.forEach(function (card) {
@@ -61,7 +63,9 @@
   // Guides and pages for things that have no calculator of their own (holiday plants, decorations,
   // costs). Matching runs in this browser only; the typed text is never sent anywhere by this code.
   var GUIDES = [
-    ['./guides/holiday-hazards-pets.html', 'Holiday Pet Hazards: Thanksgiving to New Year', 'holiday holidays christmas xmas tree tree water poinsettia mistletoe holly amaryllis tinsel ribbon string ornament ornaments decorations potpourri candle candles battery batteries turkey ham bone bones fat fruitcake thanksgiving new year gelt'],
+    ['./guides/holiday-hazards-pets.html', 'Holiday Pet Hazards: Thanksgiving to New Year', 'holiday holidays christmas xmas tree tree water poinsettia mistletoe holly amaryllis tinsel ribbon string ornament ornaments decorations potpourri candle candles battery batteries turkey ham bone bones fat fruitcake thanksgiving new year gelt nutmeg cinnamon eggnog pumpkin pie'],
+    ['./guides/dog-ate-nutmeg.html', 'My Dog or Cat Ate Nutmeg', 'nutmeg eggnog pumpkin pie spice myristicin'],
+    ['./guides/dog-ate-cinnamon.html', 'My Dog or Cat Ate Cinnamon', 'cinnamon cassia cinnamon roll rolls powder oil'],
     ['./guides/super-bowl-party-pet-hazards.html', 'Super Bowl Party Pet Hazards', 'super bowl superbowl big game game day gameday football playoff playoffs party wings chicken wing wings bones bone ribs guacamole guac avocado pit dip dips salsa nachos chips pretzels snack snacks beer seltzer jello shots'],
     ['./guides/valentines-day-pet-hazards.html', "Valentine's Day Pet Hazards", 'valentine valentines valentine\'s day roses rose flowers flower bouquet tulip tulips baby breath candy box chocolates heart wine champagne gift gifts'],
     ['./guides/easter-spring-pet-hazards.html', 'Easter and Spring Pet Hazards', 'easter spring lily lilies easter lily chocolate bunny bunnies egg eggs basket grass plastic xylitol birch sugar hot cross bun buns raisin currant tulip daffodil hyacinth bulb bulbs sago fertilizer mulch cocoa bait rodent'],

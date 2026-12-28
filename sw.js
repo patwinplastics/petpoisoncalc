@@ -6,7 +6,7 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026122301';
+var VERSION = 'ppc-2026122801';
 var PRECACHE = [
   '/',
   '/guides/index.html',
@@ -70,6 +70,8 @@ var PRECACHE = [
   '/calculators/camphor.html',
   '/calculators/essential-oils.html',
   '/calculators/ivermectin.html',
+  '/calculators/nutmeg.html',
+  '/calculators/cinnamon.html',
   '/calculators/xylitol.html',
   '/calculators/acetaminophen.js',
   '/calculators/antifreeze.js',
@@ -98,6 +100,8 @@ var PRECACHE = [
   '/calculators/camphor.js',
   '/calculators/essential-oils.js',
   '/calculators/ivermectin.js',
+  '/calculators/nutmeg.js',
+  '/calculators/cinnamon.js',
   '/calculators/xylitol.js',
   '/assets/img/thumb-acet-240.webp',
   '/assets/img/thumb-antifreeze-240.webp',
@@ -139,6 +143,16 @@ var PRECACHE = [
   '/assets/img/card-camphor-160.webp',
   '/assets/img/card-essential-oils-160.webp',
   '/assets/img/card-ivermectin-160.webp',
+  '/assets/img/card-nutmeg-160.webp',
+  '/assets/img/card-cinnamon-160.webp',
+  '/assets/img/infographic-nutmeg-600.webp',
+  '/assets/img/infographic-nutmeg-1200.webp',
+  '/assets/img/infographic-cinnamon-600.webp',
+  '/assets/img/infographic-cinnamon-1200.webp',
+  '/assets/img/guide-nutmeg-600.webp',
+  '/assets/img/guide-nutmeg-1200.webp',
+  '/assets/img/guide-cinnamon-600.webp',
+  '/assets/img/guide-cinnamon-1200.webp',
   '/assets/img/card-onion-160.webp',
   '/assets/img/card-macadamia-160.webp',
   '/assets/img/card-thc-160.webp',

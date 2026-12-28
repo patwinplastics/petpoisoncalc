@@ -97,3 +97,16 @@ Created with an AI image generator for PetPoisonCalc, captioned as illustrations
 | assets/img/guide-sago-{600,1200}.webp | guides/dog-ate-sago-palm.html | A dog sniffing a potted sago palm (Cycas revoluta) with seeds on the patio |
 
 The "at a glance" risk cards in these six guides are hand-built HTML and CSS, using the same thresholds as the matching calculators.
+
+### Generated nutmeg and cinnamon images (December 28, 2026)
+
+Created with an AI image generator for PetPoisonCalc. Infographics use the site cartoon beagle and tabby mascots.
+
+| File | Used on | What it shows |
+|---|---|---|
+| assets/img/infographic-nutmeg-{600,1200}.webp | calculators/nutmeg.html | Infographic: recipe food still needs a call; spice jar, whole nutmeg, or oil is an emergency |
+| assets/img/infographic-cinnamon-{600,1200}.webp | calculators/cinnamon.html | Infographic: powder thresholds, rolls, and cinnamon oil |
+| assets/img/guide-nutmeg-{600,1200}.webp | guides/dog-ate-nutmeg.html | Infographic: nutmeg signs, what to do, holiday foods |
+| assets/img/guide-cinnamon-{600,1200}.webp | guides/dog-ate-cinnamon.html | Infographic: cinnamon powder, rolls, and oil |
+| assets/img/card-nutmeg-160.webp | Homepage calculator card | Jar of ground nutmeg and whole seeds |
+| assets/img/card-cinnamon-160.webp | Homepage calculator card | Cinnamon sticks and ground cinnamon |
