@@ -6,7 +6,7 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026122801';
+var VERSION = 'ppc-2026122802';
 var PRECACHE = [
   '/',
   '/guides/index.html',
@@ -153,6 +153,26 @@ var PRECACHE = [
   '/assets/img/guide-nutmeg-1200.webp',
   '/assets/img/guide-cinnamon-600.webp',
   '/assets/img/guide-cinnamon-1200.webp',
+  '/assets/img/photo-nutmeg-dog-pie-600.webp',
+  '/assets/img/photo-nutmeg-dog-pie-1200.webp',
+  '/assets/img/photo-nutmeg-cat-eggnog-600.webp',
+  '/assets/img/photo-nutmeg-cat-eggnog-1200.webp',
+  '/assets/img/photo-nutmeg-dog-seeds-600.webp',
+  '/assets/img/photo-nutmeg-dog-seeds-1200.webp',
+  '/assets/img/photo-nutmeg-cat-pie-600.webp',
+  '/assets/img/photo-nutmeg-cat-pie-1200.webp',
+  '/assets/img/photo-cinnamon-dog-rolls-600.webp',
+  '/assets/img/photo-cinnamon-dog-rolls-1200.webp',
+  '/assets/img/photo-cinnamon-cat-spice-600.webp',
+  '/assets/img/photo-cinnamon-cat-spice-1200.webp',
+  '/assets/img/photo-cinnamon-dog-sticks-600.webp',
+  '/assets/img/photo-cinnamon-dog-sticks-1200.webp',
+  '/assets/img/photo-cinnamon-cat-oil-600.webp',
+  '/assets/img/photo-cinnamon-cat-oil-1200.webp',
+  '/assets/img/infographic-nutmeg-symptoms-600.webp',
+  '/assets/img/infographic-nutmeg-symptoms-1200.webp',
+  '/assets/img/infographic-cinnamon-symptoms-600.webp',
+  '/assets/img/infographic-cinnamon-symptoms-1200.webp',
   '/assets/img/card-onion-160.webp',
   '/assets/img/card-macadamia-160.webp',
   '/assets/img/card-thc-160.webp',

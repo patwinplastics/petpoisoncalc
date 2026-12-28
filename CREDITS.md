@@ -110,3 +110,13 @@ Created with an AI image generator for PetPoisonCalc. Infographics use the site 
 | assets/img/guide-cinnamon-{600,1200}.webp | guides/dog-ate-cinnamon.html | Infographic: cinnamon powder, rolls, and oil |
 | assets/img/card-nutmeg-160.webp | Homepage calculator card | Jar of ground nutmeg and whole seeds |
 | assets/img/card-cinnamon-160.webp | Homepage calculator card | Cinnamon sticks and ground cinnamon |
+| assets/img/photo-nutmeg-dog-pie-{600,1200}.webp | calculators/nutmeg.html | A beagle sniffing toward pumpkin pie and a nutmeg jar |
+| assets/img/photo-nutmeg-cat-eggnog-{600,1200}.webp | calculators/nutmeg.html | A tabby cat beside eggnog and grated nutmeg |
+| assets/img/photo-nutmeg-dog-seeds-{600,1200}.webp | guides/dog-ate-nutmeg.html | A beagle by whole nutmeg seeds and pumpkin pie |
+| assets/img/photo-nutmeg-cat-pie-{600,1200}.webp | guides/dog-ate-nutmeg.html | A tabby cat beside pumpkin pie and ground nutmeg |
+| assets/img/photo-cinnamon-dog-rolls-{600,1200}.webp | calculators/cinnamon.html | A beagle looking at cinnamon rolls on a cooling rack |
+| assets/img/photo-cinnamon-cat-spice-{600,1200}.webp | calculators/cinnamon.html | A tabby cat beside spilled cinnamon and an oil bottle |
+| assets/img/photo-cinnamon-dog-sticks-{600,1200}.webp | guides/dog-ate-cinnamon.html | A beagle sniffing cinnamon sticks and ground cinnamon |
+| assets/img/photo-cinnamon-cat-oil-{600,1200}.webp | guides/dog-ate-cinnamon.html | A tabby cat beside cinnamon oil and a cinnamon roll |
+| assets/img/infographic-nutmeg-symptoms-{600,1200}.webp | guides/dog-ate-nutmeg.html | Nutmeg symptoms and what to do |
+| assets/img/infographic-cinnamon-symptoms-{600,1200}.webp | guides/dog-ate-cinnamon.html | Cinnamon symptoms and what to do |
