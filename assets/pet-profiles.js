@@ -1,16 +1,16 @@
 (function () {
   'use strict';
-  /* My pet: saves up to 3 pets (optional name, species, weight) in this browser
-     (localStorage) so every calculator can fill in species and weight on open.
-     Nothing is sent to PetPoisonCalc or anyone else. The only analytics event is
-     an anonymous "pet_profile_used" with no name, weight, or species. This file
-     never changes how any calculator scores a dose. */
+  /* My pets: saves a pet's name, species, and weight in this browser (localStorage) so
+     calculators can fill in the weight. Nothing is sent to PetPoisonCalc or anyone else.
+     Existing saved pets (ppc-pets-v1, up to 8) keep working. The last used pet is filled
+     in on open when it matches this calculator. A dog weight is never applied on a
+     cat-only calculator, or the reverse. This file never changes calculator math. */
   var form = document.getElementById('calcForm');
   if (!form) { return; }
 
   var KEY = 'ppc-pets-v1';
-  var ACTIVE_KEY = 'ppc-pets-active-v1';
-  var MAX = 3;
+  var LAST_KEY = 'ppc-pets-last-v1';
+  var MAX = 8;
   var LB_PER_KG = 2.2046226218;
   var weight = document.getElementById('weightInput');
   var lbs = document.getElementById('unitLbs');
@@ -20,93 +20,51 @@
   var spCat = document.getElementById('spCat');
   var path = window.location.pathname;
   var pageSpecies = (spDog && spCat) ? 'both' : (/cat/.test(path) ? 'cat' : 'dog');
-  var tracked = false;
-  var appliedId = null;
-  var clearedThisView = false;
-  var canPrefill = hasWeight || pageSpecies === 'both';
+  if (!hasWeight && pageSpecies !== 'both') { return; }
+
+  var group = hasWeight ? weight.closest('.field-group') : form.querySelector('.field-group');
+  if (!group) { return; }
 
   function storageOk() {
     try { window.localStorage.setItem(KEY + '-test', '1'); window.localStorage.removeItem(KEY + '-test'); return true; } catch (e) { return false; }
   }
   if (!storageOk()) { return; }
 
-  function uid() {
-    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  }
-  function round1(n) { return Math.round(n * 10) / 10; }
-  function toLbs(p) { return p.unit === 'kg' ? round1(p.weight * LB_PER_KG) : p.weight; }
-  function toKg(p) { return p.unit === 'kg' ? p.weight : round1(p.weight / LB_PER_KG); }
-  function fmtBoth(p) { return toLbs(p) + ' lb (' + toKg(p) + ' kg)'; }
-  function displayName(p) {
-    if (p.name) { return p.name; }
-    return p.species === 'cat' ? 'Cat' : 'Dog';
-  }
-  function currentUnit() {
-    if (!hasWeight) { return saveUnit.value === 'kg' ? 'kg' : 'lbs'; }
-    return kg.getAttribute('aria-pressed') === 'true' ? 'kg' : 'lbs';
-  }
-  function currentSpecies() {
-    if (pageSpecies === 'both') { return spCat.getAttribute('aria-pressed') === 'true' ? 'cat' : 'dog'; }
-    return pageSpecies;
-  }
-  function fits(p) {
-    if (pageSpecies === 'both') { return true; }
-    return p.species === pageSpecies;
-  }
-  function fromSeveral() {
-    try { return new URLSearchParams(window.location.search).get('from') === 'several'; } catch (e) { return false; }
-  }
-
-  function normalize(p) {
-    if (!p || !(p.weight > 0)) { return null; }
-    var species = p.species === 'cat' ? 'cat' : 'dog';
-    var unit = p.unit === 'kg' ? 'kg' : 'lbs';
-    var name = String(p.name || '').replace(/\s+/g, ' ').trim().slice(0, 24);
-    return {
-      id: p.id || uid(),
-      name: name,
-      species: species,
-      weight: round1(p.weight),
-      unit: unit,
-      saved: p.saved || new Date().toISOString().slice(0, 10)
-    };
-  }
   function load() {
     try {
-      var raw = JSON.parse(window.localStorage.getItem(KEY) || '[]');
-      if (!Array.isArray(raw)) { return []; }
-      var list = [];
-      var dirty = raw.length > MAX;
-      raw.forEach(function (p) {
-        var n = normalize(p);
-        if (!n) { dirty = true; return; }
-        if (!p.id || p.id !== n.id) { dirty = true; }
-        list.push(n);
-      });
-      list = list.slice(0, MAX);
-      if (dirty) { save(list); }
-      return list;
+      var list = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+      return Array.isArray(list) ? list.filter(function (p) { return p && p.name && p.weight > 0; }) : [];
     } catch (e) { return []; }
   }
   function save(list) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; } catch (e) { return false; }
+    try { window.localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
   }
-  function loadActive() {
-    try { return window.localStorage.getItem(ACTIVE_KEY) || ''; } catch (e) { return ''; }
+  function loadLast() {
+    try { return window.localStorage.getItem(LAST_KEY) || ''; } catch (e) { return ''; }
   }
-  function saveActive(id) {
-    try { if (id) { window.localStorage.setItem(ACTIVE_KEY, id); } else { window.localStorage.removeItem(ACTIVE_KEY); } } catch (e) { /* ignore */ }
+  function saveLast(name) {
+    try { if (name) { window.localStorage.setItem(LAST_KEY, name); } else { window.localStorage.removeItem(LAST_KEY); } } catch (e) { /* ignore */ }
+  }
+  function currentUnit() { return hasWeight && kg.getAttribute('aria-pressed') === 'true' ? 'kg' : 'lbs'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function toLbs(p) { return p.unit === 'kg' ? round1(p.weight * LB_PER_KG) : p.weight; }
+  function toKg(p) { return p.unit === 'kg' ? p.weight : round1(p.weight / LB_PER_KG); }
+  function fmt(p) { return p.weight + ' ' + p.unit; }
+  function fmtBoth(p) { return toLbs(p) + ' lb (' + toKg(p) + ' kg)'; }
+  function fits(p) { return pageSpecies === 'both' || p.species === pageSpecies; }
+  function fromSeveral() {
+    try { return new URLSearchParams(window.location.search).get('from') === 'several'; } catch (e) { return false; }
   }
   function track() {
-    if (tracked) { return; }
-    tracked = true;
+    if (track.done) { return; }
+    track.done = true;
     try { if (typeof window.gtag === 'function') { window.gtag('event', 'pet_profile_used'); } } catch (e) { /* ignore */ }
   }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
 
   var box = el('div', 'pet-profiles');
-  box.setAttribute('role', 'region');
-  box.setAttribute('aria-labelledby', 'petProfilesTitle');
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'My saved pets');
 
   var using = el('div', 'pet-using');
   using.hidden = true;
@@ -115,179 +73,130 @@
   var usingText = el('p', 'pet-using-text');
   usingText.id = 'petUsingNote';
   using.appendChild(usingText);
-  var usingActions = el('div', 'pet-using-actions');
-  var changeBtn = el('button', 'pet-link-btn', 'Change');
-  changeBtn.type = 'button';
-  changeBtn.setAttribute('aria-controls', 'petProfilesPanel');
   var clearBtn = el('button', 'pet-link-btn', 'Clear');
   clearBtn.type = 'button';
-  clearBtn.setAttribute('aria-label', 'Clear saved pet from this calculator');
-  usingActions.appendChild(changeBtn);
-  usingActions.appendChild(clearBtn);
-  using.appendChild(usingActions);
+  clearBtn.setAttribute('aria-label', 'Clear the saved pet filled in on this calculator');
+  using.appendChild(clearBtn);
   box.appendChild(using);
 
-  var panel = el('div', 'pet-profiles-panel');
-  panel.id = 'petProfilesPanel';
   var head = el('div', 'pet-profiles-head');
-  var title = el('span', 'field-label pet-profiles-title', 'My pet');
-  title.id = 'petProfilesTitle';
-  head.appendChild(title);
+  head.appendChild(el('span', 'field-label pet-profiles-title', 'My pets'));
   var addBtn = el('button', 'pet-link-btn', 'Save a pet');
   addBtn.type = 'button';
   addBtn.setAttribute('aria-expanded', 'false');
   addBtn.setAttribute('aria-controls', 'petSaveForm');
+  if (!hasWeight) { addBtn.hidden = true; }
   head.appendChild(addBtn);
-  panel.appendChild(head);
-
+  box.appendChild(head);
   var chips = el('div', 'pet-chips');
   chips.setAttribute('role', 'group');
   chips.setAttribute('aria-label', 'Saved pets');
-  panel.appendChild(chips);
+  box.appendChild(chips);
 
   var saveForm = el('div', 'pet-save-form');
   saveForm.id = 'petSaveForm';
   saveForm.hidden = true;
   saveForm.innerHTML =
     '<div class="pet-save-row">' +
-      '<label class="pet-save-field" for="petNameInput"><span>Pet name (optional)</span><input type="text" id="petNameInput" maxlength="24" autocomplete="off" /></label>' +
+      '<label class="pet-save-field" for="petNameInput"><span>Pet name</span><input type="text" id="petNameInput" maxlength="24" autocomplete="off" placeholder="e.g. Biscuit" /></label>' +
       '<label class="pet-save-field" for="petSpeciesInput"><span>Species</span><select id="petSpeciesInput"><option value="dog">Dog</option><option value="cat">Cat</option></select></label>' +
-      '<label class="pet-save-field" for="petWeightInput"><span>Weight</span><input type="number" id="petWeightInput" inputmode="decimal" min="0" step="0.1" /></label>' +
-      '<div class="pet-save-field"><span id="petUnitLabel">Unit</span><div class="unit-toggle pet-unit-toggle" role="group" aria-labelledby="petUnitLabel"><button type="button" id="petUnitLbs" aria-pressed="true">lbs</button><button type="button" id="petUnitKg" aria-pressed="false">kg</button></div></div>' +
       '<button type="button" class="pet-save-btn" id="petSaveBtn">Save</button>' +
     '</div>';
-  panel.appendChild(saveForm);
-
+  box.appendChild(saveForm);
   var status = el('p', 'field-hint pet-status');
   status.setAttribute('aria-live', 'polite');
-  panel.appendChild(status);
-  panel.appendChild(el('p', 'field-hint pet-privacy', 'Saved only in this browser on this device. Nothing is sent to PetPoisonCalc or anyone else. Always double-check the weight before calculating.'));
-  box.appendChild(panel);
-
-  var anchor = hasWeight ? weight.closest('.field-group') : form.querySelector('.field-group');
-  if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(box, anchor); }
-  else { form.insertBefore(box, form.firstChild); }
+  box.appendChild(status);
+  box.appendChild(el('p', 'field-hint pet-privacy', 'Saved only in this browser on this device. Nothing is sent to PetPoisonCalc or anyone else. Always double-check the weight before calculating.'));
+  group.parentNode.insertBefore(box, group);
 
   var nameInput = saveForm.querySelector('#petNameInput');
   var speciesInput = saveForm.querySelector('#petSpeciesInput');
-  var saveWeight = saveForm.querySelector('#petWeightInput');
-  var saveLbs = saveForm.querySelector('#petUnitLbs');
-  var saveKg = saveForm.querySelector('#petUnitKg');
-  var saveUnit = { value: 'lbs' };
-  speciesInput.value = currentSpecies();
+  if (pageSpecies === 'cat') { speciesInput.value = 'cat'; }
+  if (pageSpecies === 'both' && spCat.getAttribute('aria-pressed') === 'true') { speciesInput.value = 'cat'; }
 
-  function setSaveUnit(unit) {
-    saveUnit.value = unit === 'kg' ? 'kg' : 'lbs';
-    saveLbs.setAttribute('aria-pressed', saveUnit.value === 'lbs' ? 'true' : 'false');
-    saveKg.setAttribute('aria-pressed', saveUnit.value === 'kg' ? 'true' : 'false');
-  }
-  saveLbs.addEventListener('click', function () { setSaveUnit('lbs'); });
-  saveKg.addEventListener('click', function () { setSaveUnit('kg'); });
-
-  function fillSaveForm() {
-    speciesInput.value = currentSpecies();
-    if (hasWeight && parseFloat(weight.value) > 0) {
-      saveWeight.value = weight.value;
-      setSaveUnit(currentUnit());
-    } else if (!saveWeight.value) {
-      setSaveUnit('lbs');
-    }
-  }
+  var appliedName = null;
 
   function setUsingNote(p) {
     using.hidden = false;
-    usingText.textContent = '';
-    usingText.appendChild(document.createTextNode('Using saved pet: ' + displayName(p) + ', ' + fmtBoth(p) + '. '));
-    panel.hidden = true;
-    changeBtn.setAttribute('aria-expanded', 'false');
+    usingText.textContent = 'Using saved pet: ' + p.name + ', ' + fmtBoth(p) + '.';
   }
   function hideUsingNote() {
     using.hidden = true;
     usingText.textContent = '';
-    panel.hidden = false;
   }
 
-  function applySpecies(p) {
-    if (pageSpecies !== 'both') { return; }
-    var btn = p.species === 'cat' ? spCat : spDog;
-    if (btn && btn.getAttribute('aria-pressed') !== 'true') { btn.click(); }
-  }
-  function applyWeight(p) {
-    if (!hasWeight) { return; }
-    (p.unit === 'kg' ? kg : lbs).click();
-    weight.value = String(p.weight);
-    weight.dispatchEvent(new Event('input', { bubbles: true }));
-    weight.dispatchEvent(new Event('change', { bubbles: true }));
+  function warnWrongSpecies(p) {
+    status.innerHTML = '';
+    status.appendChild(document.createTextNode(p.name + ' is saved as a ' + (p.species === 'cat' ? 'cat' : 'dog') + ', but this calculator is for ' + (pageSpecies === 'cat' ? 'cats' : 'dogs') + ' only. Cats and dogs can react very differently. Call ASPCA Animal Poison Control at '));
+    var a = el('a', null, '(888) 426-4435'); a.href = 'tel:8884264435';
+    status.appendChild(a);
+    status.appendChild(document.createTextNode(' or Pet Poison Helpline at '));
+    var a2 = el('a', null, '(855) 764-7661'); a2.href = 'tel:8557647661';
+    status.appendChild(a2);
+    status.appendChild(document.createTextNode(' now.'));
+    status.classList.add('pet-warn');
   }
 
   function apply(p, auto) {
+    chips.querySelectorAll('.pet-chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-name') === p.name ? 'true' : 'false'); });
     if (!fits(p)) {
-      status.classList.add('pet-warn');
-      status.textContent = displayName(p) + ' is saved as a ' + (p.species === 'cat' ? 'cat' : 'dog') + ', but this calculator is for ' + (pageSpecies === 'cat' ? 'cats' : 'dogs') + ' only. Call ASPCA Animal Poison Control at (888) 426-4435 or Pet Poison Helpline at (855) 764-7661 now.';
+      warnWrongSpecies(p);
       return;
     }
-    appliedId = p.id;
-    clearedThisView = false;
-    saveActive(p.id);
-    applySpecies(p);
-    applyWeight(p);
-    chips.querySelectorAll('.pet-chip').forEach(function (c) {
-      c.setAttribute('aria-pressed', c.getAttribute('data-id') === p.id ? 'true' : 'false');
-    });
+    if (hasWeight) {
+      (p.unit === 'kg' ? kg : lbs).click();
+      weight.value = p.weight;
+      weight.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (pageSpecies === 'both') { (p.species === 'cat' ? spCat : spDog).click(); }
+    appliedName = p.name;
+    saveLast(p.name);
     status.classList.remove('pet-warn');
-    status.textContent = '';
+    status.textContent = (auto ? 'Filled in from ' : 'Using ') + p.name + "'s saved weight (" + fmt(p) + '). Update it if it has changed.';
     setUsingNote(p);
     track();
-    if (!auto) { changeBtn.focus(); }
   }
 
   function clearPrefill() {
-    appliedId = null;
-    clearedThisView = true;
+    appliedName = null;
     if (hasWeight) {
       weight.value = '';
       weight.dispatchEvent(new Event('input', { bubbles: true }));
       if (lbs.getAttribute('aria-pressed') !== 'true') { lbs.click(); }
+      weight.focus();
     }
     if (pageSpecies === 'both' && spDog && spDog.getAttribute('aria-pressed') !== 'true') { spDog.click(); }
     hideUsingNote();
-    render();
+    chips.querySelectorAll('.pet-chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     status.classList.remove('pet-warn');
     status.textContent = 'Cleared. Enter a weight to calculate, or tap a saved pet.';
-    if (hasWeight) { weight.focus(); }
   }
 
   function render() {
     var list = load();
     chips.innerHTML = '';
-    addBtn.textContent = list.length ? 'Save another pet' : 'Save a pet';
-    addBtn.hidden = list.length >= MAX;
     if (!list.length) {
-      chips.appendChild(el('p', 'field-hint pet-empty', 'Save your pet once. Every calculator can fill in species and weight next time. Name is optional. Up to 3 pets.'));
+      chips.appendChild(el('p', 'field-hint pet-empty', hasWeight ? 'Save your pet once and every calculator can fill in the weight with one tap.' : 'Save a pet on a calculator that asks for weight. This page can then fill in the species.'));
       return;
     }
     list.forEach(function (p) {
       var wrap = el('span', 'pet-chip-wrap');
       var b = el('button', 'pet-chip');
       b.type = 'button';
-      b.setAttribute('data-id', p.id);
-      b.setAttribute('aria-pressed', appliedId === p.id ? 'true' : 'false');
-      b.appendChild(el('strong', null, displayName(p)));
+      b.setAttribute('data-name', p.name);
+      b.setAttribute('aria-pressed', appliedName === p.name ? 'true' : 'false');
+      b.appendChild(el('strong', null, p.name));
       b.appendChild(el('span', null, (p.species === 'cat' ? 'Cat' : 'Dog') + ', ' + fmtBoth(p)));
       b.addEventListener('click', function () { apply(p, false); });
       var x = el('button', 'pet-chip-remove', '\u00d7');
       x.type = 'button';
-      x.setAttribute('aria-label', 'Remove ' + displayName(p) + ' from this device');
+      x.setAttribute('aria-label', 'Remove ' + p.name);
       x.addEventListener('click', function () {
-        var next = load().filter(function (o) { return o.id !== p.id; });
-        save(next);
-        if (loadActive() === p.id) { saveActive(next[0] ? next[0].id : ''); }
-        if (appliedId === p.id) {
-          appliedId = null;
-          hideUsingNote();
-        }
+        save(load().filter(function (o) { return o.name !== p.name; }));
+        if (loadLast() === p.name) { saveLast(''); }
+        if (appliedName === p.name) { appliedName = null; hideUsingNote(); }
         status.classList.remove('pet-warn');
-        status.textContent = displayName(p) + ' removed from this device.';
+        status.textContent = p.name + ' removed from this device.';
         render();
       });
       wrap.appendChild(b);
@@ -300,67 +209,41 @@
     saveForm.hidden = !saveForm.hidden;
     addBtn.setAttribute('aria-expanded', saveForm.hidden ? 'false' : 'true');
     if (!saveForm.hidden) {
-      fillSaveForm();
       status.classList.remove('pet-warn');
-      status.textContent = 'Name is optional. Confirm species and weight, then tap Save.';
+      status.textContent = 'Enter the weight below first, then name your pet and tap Save.';
       nameInput.focus();
     }
-  });
-
-  changeBtn.addEventListener('click', function () {
-    panel.hidden = false;
-    changeBtn.setAttribute('aria-expanded', 'true');
-    var first = chips.querySelector('.pet-chip');
-    if (first) { first.focus(); }
-    else { addBtn.focus(); }
   });
   clearBtn.addEventListener('click', clearPrefill);
 
   saveForm.querySelector('#petSaveBtn').addEventListener('click', function () {
+    if (!hasWeight) { return; }
     var name = nameInput.value.replace(/\s+/g, ' ').trim().slice(0, 24);
-    var w = parseFloat(saveWeight.value);
-    if (!(w > 0) && hasWeight) { w = parseFloat(weight.value); }
+    var w = parseFloat(weight.value);
     status.classList.remove('pet-warn');
-    if (!(w > 0)) { status.textContent = 'Enter a weight greater than 0, then tap Save.'; saveWeight.focus(); return; }
-    var list = load();
-    var species = speciesInput.value === 'cat' ? 'cat' : 'dog';
-    var unit = saveUnit.value === 'kg' ? 'kg' : 'lbs';
-    var existing = null;
-    if (name) {
-      list.forEach(function (o) { if (o.name && o.name.toLowerCase() === name.toLowerCase()) { existing = o; } });
-    }
-    if (!existing && list.length >= MAX) { status.textContent = 'You can save up to 3 pets. Remove one first.'; return; }
-    var pet = {
-      id: existing ? existing.id : uid(),
-      name: name,
-      species: species,
-      weight: round1(w),
-      unit: unit,
-      saved: new Date().toISOString().slice(0, 10)
-    };
-    list = list.filter(function (o) { return o.id !== pet.id; });
+    if (!(w > 0)) { status.textContent = 'Enter your pet\u2019s weight in the weight box first, then tap Save.'; weight.focus(); return; }
+    if (!name) { status.textContent = 'Enter a name for your pet.'; nameInput.focus(); return; }
+    var list = load().filter(function (o) { return o.name.toLowerCase() !== name.toLowerCase(); });
+    if (list.length >= MAX) { status.textContent = 'You can save up to ' + MAX + ' pets. Remove one first.'; return; }
+    var pet = { name: name, species: speciesInput.value === 'cat' ? 'cat' : 'dog', weight: Math.round(w * 10) / 10, unit: currentUnit(), saved: new Date().toISOString().slice(0, 10) };
     list.push(pet);
     if (!save(list)) { status.textContent = 'Could not save. Your browser may be blocking storage.'; return; }
     nameInput.value = '';
-    saveWeight.value = '';
     saveForm.hidden = true;
     addBtn.setAttribute('aria-expanded', 'false');
     render();
     apply(pet, false);
-    status.textContent = displayName(pet) + ' saved on this device (' + fmtBoth(pet) + ').';
+    status.textContent = name + ' saved on this device (' + fmt(pet) + '). Next time, this pet can fill in automatically.';
   });
   nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveForm.querySelector('#petSaveBtn').click(); } });
-  saveWeight.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveForm.querySelector('#petSaveBtn').click(); } });
 
   if (hasWeight) {
     weight.addEventListener('input', function (e) {
-      if (!e.isTrusted || !appliedId) { return; }
-      var p = load().filter(function (o) { return o.id === appliedId; })[0];
+      if (!e.isTrusted || !appliedName) { return; }
+      var p = load().filter(function (o) { return o.name === appliedName; })[0];
       if (!p) { return; }
-      var sameUnit = currentUnit() === p.unit;
-      var sameWeight = String(round1(parseFloat(weight.value) || 0)) === String(p.weight);
-      if (!sameUnit || !sameWeight) {
-        appliedId = null;
+      if (currentUnit() !== (p.unit === 'kg' ? 'kg' : 'lbs') || String(p.weight) !== String(weight.value)) {
+        appliedName = null;
         hideUsingNote();
         render();
       }
@@ -368,15 +251,17 @@
   }
 
   render();
-  panel.hidden = false;
 
-  if (canPrefill && !clearedThisView && !fromSeveral()) {
-    var pets = load().filter(fits);
-    var weightEmpty = !hasWeight || !weight.value;
-    if (pets.length && weightEmpty) {
-      var active = loadActive();
-      var pick = pets.filter(function (p) { return p.id === active; })[0] || pets[0];
-      apply(pick, true);
+  if (!fromSeveral() && (!hasWeight || !weight.value)) {
+    var pets = load();
+    var lastName = loadLast();
+    var last = null;
+    pets.forEach(function (p) { if (p.name === lastName) { last = p; } });
+    if (last) {
+      if (fits(last)) { apply(last, true); }
+      else { warnWrongSpecies(last); }
+    } else if (pets.length === 1 && fits(pets[0])) {
+      apply(pets[0], true);
     }
   }
 })();
