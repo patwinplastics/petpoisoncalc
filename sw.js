@@ -6,7 +6,7 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026122803';
+var VERSION = 'ppc-2026123001';
 var PRECACHE = [
   '/',
   '/guides/index.html',
@@ -72,6 +72,7 @@ var PRECACHE = [
   '/calculators/ivermectin.html',
   '/calculators/nutmeg.html',
   '/calculators/cinnamon.html',
+  '/calculators/permethrin.html',
   '/calculators/xylitol.html',
   '/calculators/acetaminophen.js',
   '/calculators/antifreeze.js',
@@ -102,6 +103,7 @@ var PRECACHE = [
   '/calculators/ivermectin.js',
   '/calculators/nutmeg.js',
   '/calculators/cinnamon.js',
+  '/calculators/permethrin.js',
   '/calculators/xylitol.js',
   '/assets/img/thumb-acet-240.webp',
   '/assets/img/thumb-antifreeze-240.webp',
@@ -145,6 +147,22 @@ var PRECACHE = [
   '/assets/img/card-ivermectin-160.webp',
   '/assets/img/card-nutmeg-160.webp',
   '/assets/img/card-cinnamon-160.webp',
+  '/assets/img/card-permethrin-160.webp',
+  '/assets/img/infographic-permethrin-600.webp',
+  '/assets/img/infographic-permethrin-1200.webp',
+  '/assets/img/guide-permethrin-600.webp',
+  '/assets/img/guide-permethrin-1200.webp',
+  '/assets/img/photo-permethrin-cat-tubes-600.webp',
+  '/assets/img/photo-permethrin-cat-tubes-1200.webp',
+  '/assets/img/photo-permethrin-dog-cat-600.webp',
+  '/assets/img/photo-permethrin-dog-cat-1200.webp',
+  '/assets/img/photo-permethrin-cat-groom-600.webp',
+  '/assets/img/photo-permethrin-cat-groom-1200.webp',
+  '/assets/img/photo-permethrin-dog-tubes-600.webp',
+  '/assets/img/photo-permethrin-dog-tubes-1200.webp',
+  '/assets/img/infographic-permethrin-symptoms-600.webp',
+  '/assets/img/infographic-permethrin-symptoms-1200.webp',
+  '/guides/cat-permethrin-poisoning.html',
   '/assets/img/infographic-nutmeg-600.webp',
   '/assets/img/infographic-nutmeg-1200.webp',
   '/assets/img/infographic-cinnamon-600.webp',

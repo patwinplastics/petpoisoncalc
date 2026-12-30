@@ -1,0 +1,247 @@
+(function () {
+  'use strict';
+  // Theme toggle lives in /assets/shell.js.
+
+  var ACT_ASPCA = { primary: true, tel: '8884264435', title: 'Call ASPCA Animal Poison Control', sub: '(888) 426-4435 · 24/7 · consultation fee applies' };
+  var ACT_PPH = { primary: false, tel: '8557647661', title: 'Call Pet Poison Helpline', sub: '(855) 764-7661 · 24/7 · consultation fee applies' };
+
+  function callBtnSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>';
+  }
+  function pinSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.5-4 8-7.5 8-12A8 8 0 0 0 4 10c0 4.5 2.5 8 8 12Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  }
+  function $(id) { return document.getElementById(id); }
+
+  var state = { weightUnit: 'lbs' };
+  function setUnit(u) {
+    state.weightUnit = u;
+    $('unitLbs').setAttribute('aria-pressed', u === 'lbs' ? 'true' : 'false');
+    $('unitKg').setAttribute('aria-pressed', u === 'kg' ? 'true' : 'false');
+    $('weightUnitLabel').textContent = u;
+  }
+  $('unitLbs').addEventListener('click', function () { setUnit('lbs'); });
+  $('unitKg').addEventListener('click', function () { setUnit('kg'); });
+
+  function segGroup(buttons, onPick) {
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        onPick(b);
+      });
+    });
+  }
+  function showError(id, bad) { $(id).classList.toggle('visible', !!bad); return !bad; }
+
+  function withLb(s) {
+    var m = /^([0-9.,]+) ?([A-Za-z]+)\/kg(.*)$/.exec(String(s));
+    if (!m) { return s; }
+    var v = parseFloat(m[1].replace(/,/g, '')) * 0.453592, t;
+    if (!(v > 0)) { return s; }
+    if (v >= 10) { t = String(Math.round(v)); } else { t = String(Number(v.toPrecision(2))); }
+    return s + '\n(' + t + ' ' + m[2] + '/lb)';
+  }
+
+  function render(tier, copy, detailExtra, dose1, dose2) {
+    $('resultBanner').className = 'result-banner tier-' + tier;
+    $('tierLabelText').textContent = copy.label;
+    $('resultHeadline').textContent = copy.headline;
+    $('resultDetail').textContent = copy.detail + (detailExtra ? ' ' + detailExtra : '');
+    $('doseMgKg').textContent = withLb(dose1); $('doseMgKg').style.whiteSpace = 'pre-line';
+    $('doseTotal').textContent = dose2;
+    var block = $('actionBlock');
+    block.innerHTML = '';
+    copy.actions.forEach(function (a) {
+      var el = document.createElement(a.tel ? 'a' : 'div');
+      el.className = 'call-btn' + (a.primary ? ' primary-call' : '');
+      if (a.tel) { el.href = 'tel:' + a.tel; }
+      el.innerHTML = (a.tel ? callBtnSvg() : pinSvg()) + '<span><span class="call-title">' + a.title + '</span><span class="call-sub">' + a.sub + '</span></span>';
+      block.appendChild(el);
+    });
+    $('resultsWrap').classList.add('visible');
+    $('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* Permethrin and other pyrethroids. Thresholds used here, never labeled as a safe dose:
+     Merck Veterinary Manual: cats appear more sensitive to pyrethroid toxicity; dog
+     permethrin products must not be applied to cats. No pet mg/kg cutoff is published.
+     ASPCA APCC toxicology brief: dog spot-ons generally contain 45% or 65% permethrin;
+     dips 3% or more. Contact with a recently treated dog can poison a cat. Signs may
+     take 24 to 72 hours. ASPCA public page: permethrin should never be used on cats.
+     Pet Poison Helpline: cat signs can be fatal if untreated; dogs more often show
+     paresthesia, scratching, and drooling. Severe dog signs are less common.
+     Boland and Angles, J Feline Med Surg 2010: 42 cats; most had a canine permethrin
+     spot-on applied; no correlation between amount and severity; feline LD50 not determined.
+     Meyer, JAVMA 1999, cited by Boland: 45 to 65% permethrin products.
+     Because no defensible mg/kg cutoff exists, this calculator uses product type,
+     species, and exposure. Any concentrated dog-labeled permethrin exposure in a cat
+     is Emergency. Unsure cases are treated as Emergency. */
+  var DEFAULT_SPOT_PCT = 45;
+  var DEFAULT_DIP_PCT = 3;
+
+  var species = 'cat';
+  segGroup([$('spDog'), $('spCat')], function (b) {
+    species = b.getAttribute('data-v');
+    $('dogHint').hidden = species !== 'dog';
+    $('catHint').hidden = species !== 'cat';
+  });
+
+  var product = 'spot';
+  function productButtons() { return [$('pSpot'), $('pDip'), $('pDog'), $('pHouse'), $('pCat'), $('pUnk')]; }
+  function showProductFields() {
+    var needsAmt = product === 'spot' || product === 'dip' || product === 'house' || product === 'catprod';
+    $('amountWrap').style.display = needsAmt ? '' : 'none';
+    $('concWrap').style.display = needsAmt ? '' : 'none';
+    $('dogContactHint').hidden = product !== 'treated';
+  }
+  segGroup(productButtons(), function (b) {
+    product = b.getAttribute('data-v');
+    showProductFields();
+  });
+
+  var signs = 'none';
+  segGroup([$('sgNone'), $('sgMild'), $('sgSevere')], function (b) {
+    signs = b.getAttribute('data-v');
+  });
+
+  var ACT_ER = { primary: false, tel: null, title: 'Go to the nearest emergency vet', sub: 'Bring the tube, box, or a photo of the label' };
+  var ACT_VET = { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' };
+  var ACT_WATCH = { primary: false, tel: null, title: 'Monitor closely and keep poison control on speed dial', sub: 'Tremors, seizures, trouble walking, or heavy drooling warrant an emergency visit' };
+
+  var COPY = {
+    caution: {
+      label: 'Contact Vet / Monitor Closely',
+      headline: 'This is not a safe result. Call and describe the product and signs.',
+      detail: 'Call your veterinarian or poison control. Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling after a permethrin product, and severe signs are less common in dogs than in cats. Watch for tremors, trouble walking, or seizures. Signs can take hours to appear.',
+      actions: [ACT_ASPCA, ACT_PPH, ACT_WATCH]
+    },
+    urgent: {
+      label: 'Urgent (Call Vet or Poison Control Now)',
+      headline: 'This exposure needs a professional check now.',
+      detail: 'Call a veterinarian or poison control now. Do not wait for signs. Merck Veterinary Manual lists salivation, vomiting, hyperexcitability, tremors, seizures, weakness, and trouble breathing after pyrethroid poisoning.',
+      actions: [ACT_ASPCA, ACT_PPH, ACT_VET]
+    },
+    emergency: {
+      label: 'Emergency (Go to an Emergency Vet Now)',
+      headline: 'This permethrin exposure is treated as an emergency.',
+      detail: 'Go to an emergency vet now and call poison control on the way. ASPCA says permethrin should never be used on cats, and contact can cause lack of coordination, muscle tremors, and seizures. Boland and Angles found no link between the amount applied and how sick a cat became. Do not wait for symptoms. Signs can take 24 to 72 hours.',
+      actions: [ACT_ASPCA, ACT_PPH, ACT_ER]
+    }
+  };
+
+  function fmtMg(mg) {
+    if (mg >= 100) { return Math.round(mg).toLocaleString('en-US') + ' mg'; }
+    if (mg >= 10) { return (Math.round(mg * 10) / 10) + ' mg'; }
+    return (Math.round(mg * 100) / 100) + ' mg';
+  }
+  function fmtDose(mgKg) {
+    if (mgKg >= 100) { return String(Math.round(mgKg)); }
+    if (mgKg >= 10) { return String(Math.round(mgKg * 10) / 10); }
+    if (mgKg >= 1) { return mgKg.toFixed(2); }
+    return String(Number(mgKg.toPrecision(2)));
+  }
+
+  $('calcForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var w = parseFloat($('weightInput').value);
+    var ok = showError('weightError', !(w > 0));
+    var needsAmt = product === 'spot' || product === 'dip' || product === 'house' || product === 'catprod';
+    var ml = NaN;
+    var unknownAmt = false;
+    if (needsAmt) {
+      if ($('amountInput').value === '') {
+        unknownAmt = true;
+        showError('amountError', false);
+      } else {
+        var a = parseFloat($('amountInput').value);
+        ok = showError('amountError', !(a > 0)) && ok;
+        if (a > 0) { ml = a; }
+      }
+    } else {
+      showError('amountError', false);
+    }
+    if (!ok) { $('resultsWrap').classList.remove('visible'); return; }
+
+    var kg = state.weightUnit === 'lbs' ? w * 0.453592 : w;
+    var lb = kg / 0.453592;
+    var pctEntered = parseFloat($('concInput').value);
+    var pct = NaN;
+    var pctNote = '';
+    if (pctEntered > 0) {
+      pct = pctEntered;
+    } else if (product === 'spot') {
+      pct = DEFAULT_SPOT_PCT;
+      pctNote = ' Concentration was left blank, so this estimate uses 45%, the lower figure ASPCA APCC gives for dog permethrin spot-ons (45% or 65%). Check the label.';
+    } else if (product === 'dip') {
+      pct = DEFAULT_DIP_PCT;
+      pctNote = ' Concentration was left blank, so this estimate uses 3%, the low end of the 3% or more figure ASPCA APCC gives for dog permethrin dips. Check the label.';
+    }
+
+    var extra = ' Weight used: ' + (Math.round(lb * 10) / 10) + ' lb (' + (Math.round(kg * 100) / 100) + ' kg).';
+    var dose1 = 'See notes';
+    var dose2 = unknownAmt ? 'Amount unknown' : 'Amount not entered';
+    if (ml > 0 && pct > 0) {
+      var mg = ml * 1000 * (pct / 100);
+      var mgKg = mg / kg;
+      dose1 = fmtDose(mgKg) + ' mg/kg';
+      dose2 = fmtMg(mg) + ' permethrin from ' + ml + ' mL at ' + pct + '%';
+      extra += ' Math treats 1 mL as about 1,000 mg of product, then multiplies by the percent. That is an estimate for the call, not a lab measurement.' + pctNote;
+    } else if (ml > 0) {
+      dose1 = 'Volume only';
+      dose2 = ml + ' mL (percent not entered)';
+      extra += ' Enter the percent from the label if you have it. The urgency tier does not depend on a mg/kg cutoff, because none is published for dogs or cats.';
+    } else if (product === 'treated') {
+      dose1 = 'Contact exposure';
+      dose2 = 'Amount transferred unknown';
+    } else {
+      extra += ' The urgency tier uses product type and species because no pet mg/kg cutoff is published.';
+    }
+
+    var concentrated = product === 'spot' || product === 'dip' || product === 'treated' || product === 'house' || product === 'unk';
+    var tier = 'caution';
+
+    if (signs === 'severe') {
+      tier = 'emergency';
+      extra += ' Tremors, seizures, or trouble walking need emergency care now.';
+    } else if (species === 'cat' && concentrated) {
+      tier = 'emergency';
+      extra += ' For a cat, any exposure to a concentrated dog-labeled permethrin product, a household pyrethroid, a recently treated dog, or an unknown product is treated as an emergency. ASPCA APCC says dog spot-ons generally contain 45% or 65% permethrin. Meyer 1999, cited by Boland and Angles, describes 45 to 65% products.';
+    } else if (species === 'cat' && product === 'catprod') {
+      tier = signs === 'mild' ? 'urgent' : 'caution';
+      extra += ' A product labeled for cats is a different exposure from a dog spot-on. AAFP says marketed cat products contain less than 0.1% permethrin, while dog products are far more concentrated. This is still not a safe result. Call if the cat drools, hides, tremors, or seems unwell.';
+    } else if (species === 'dog' && (product === 'spot' || product === 'dip' || product === 'house' || product === 'unk') && (unknownAmt || ml > 0) && signs !== 'none') {
+      tier = 'urgent';
+      extra += ' Pet Poison Helpline says severe pyrethroid signs are less common in dogs, but drooling, twitching, or other signs still need a professional check.';
+    } else if (species === 'dog' && product === 'unk') {
+      tier = 'urgent';
+      extra += ' The product is unknown, so this calculator uses the more cautious urgent tier.';
+    } else if (species === 'dog' && (product === 'spot' || product === 'dip') && $('extraDose') && $('extraDose').checked) {
+      tier = 'urgent';
+      extra += ' An extra tube, the wrong size, or more than one flea product on the same dog needs a call now.';
+    } else if (species === 'dog') {
+      tier = signs === 'mild' ? 'urgent' : 'caution';
+      extra += ' A dog-labeled product used as the label directs is still not labeled safe here. Call if the dog twitches, drools, or seems unwell.';
+    }
+
+    if (species === 'cat' && signs === 'mild' && tier !== 'emergency') {
+      tier = 'urgent';
+    }
+    if (species === 'cat' && product === 'catprod' && signs === 'severe') {
+      tier = 'emergency';
+    }
+
+    extra += ' Merck Veterinary Manual: there is no specific antidote. Do not make your pet vomit unless a veterinarian or poison control tells you to. If the pet is not having tremors, poison control may advise a bath with liquid dish soap. If the pet is tremoring or seizing, go to the vet first.';
+    extra += ' This calculator never labels a result as safe.';
+
+    var copy = COPY[tier];
+    if (species === 'cat' && concentrated && signs !== 'severe') {
+      copy = {
+        label: COPY.emergency.label,
+        headline: 'Any concentrated permethrin exposure in a cat is an emergency.',
+        detail: COPY.emergency.detail,
+        actions: COPY.emergency.actions
+      };
+    }
+    render(tier, copy, extra.trim(), dose1, dose2);
+  });
+})();
