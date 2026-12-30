@@ -120,3 +120,18 @@ Created with an AI image generator for PetPoisonCalc. Infographics use the site 
 | assets/img/photo-cinnamon-cat-oil-{600,1200}.webp | guides/dog-ate-cinnamon.html | A tabby cat beside cinnamon oil and a cinnamon roll |
 | assets/img/infographic-nutmeg-symptoms-{600,1200}.webp | guides/dog-ate-nutmeg.html | Nutmeg symptoms and what to do |
 | assets/img/infographic-cinnamon-symptoms-{600,1200}.webp | guides/dog-ate-cinnamon.html | Cinnamon symptoms and what to do |
+
+### Generated permethrin images (December 30, 2026)
+
+Created with an AI image generator for PetPoisonCalc. Infographics use the site cartoon beagle and tabby mascots. Photos show unlabeled pipettes and no brand marks.
+
+| File | Used on | What it shows |
+|---|---|---|
+| assets/img/infographic-permethrin-{600,1200}.webp | calculators/permethrin.html | Infographic: dog spot-on on a cat is an emergency; a cat near a treated dog is an emergency; dog exposures that need a call |
+| assets/img/guide-permethrin-{600,1200}.webp | guides/cat-permethrin-poisoning.html | Infographic: permethrin signs, what to do, and the cat risk |
+| assets/img/card-permethrin-160.webp | Homepage calculator card | Two unlabeled flea spot-on pipettes and a drop of liquid |
+| assets/img/photo-permethrin-cat-tubes-{600,1200}.webp | calculators/permethrin.html | A tabby cat on a bathroom counter beside unlabeled flea pipettes |
+| assets/img/photo-permethrin-dog-cat-{600,1200}.webp | calculators/permethrin.html | A beagle and tabby sleeping together, unlabeled pipette nearby |
+| assets/img/photo-permethrin-cat-groom-{600,1200}.webp | guides/cat-permethrin-poisoning.html | A tabby cat grooming a beagle on a couch |
+| assets/img/photo-permethrin-dog-tubes-{600,1200}.webp | guides/cat-permethrin-poisoning.html | A beagle sniffing unlabeled flea pipettes on a low table |
+| assets/img/infographic-permethrin-symptoms-{600,1200}.webp | guides/cat-permethrin-poisoning.html | Permethrin symptoms and what to do |
