@@ -62,22 +62,13 @@
     $('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  /* Permethrin and other pyrethroids. Thresholds used here, never labeled as a safe dose:
-     Merck Veterinary Manual: cats appear more sensitive to pyrethroid toxicity; dog
-     permethrin products must not be applied to cats. No pet mg/kg cutoff is published.
-     ASPCA APCC toxicology brief: dog spot-ons generally contain 45% or 65% permethrin;
-     dips 3% or more. Contact with a recently treated dog can poison a cat. Signs may
-     take 24 to 72 hours. ASPCA public page: permethrin should never be used on cats.
-     Pet Poison Helpline: cat signs can be fatal if untreated; dogs more often show
-     paresthesia, scratching, and drooling. Severe dog signs are less common.
-     Boland and Angles, J Feline Med Surg 2010: 42 cats; most had a canine permethrin
-     spot-on applied; no correlation between amount and severity; feline LD50 not determined.
-     Meyer, JAVMA 1999, cited by Boland: 45 to 65% permethrin products.
-     Because no defensible mg/kg cutoff exists, this calculator uses product type,
-     species, and exposure. Any concentrated dog-labeled permethrin exposure in a cat
-     is Emergency. Unsure cases are treated as Emergency. */
-  var DEFAULT_SPOT_PCT = 45;
-  var DEFAULT_DIP_PCT = 3;
+  /* Permethrin and other pyrethroids. No pet mg/kg cutoff is published.
+     ASPCA APCC: dog spot-ons generally contain 45% or 65% permethrin; dips 3% or more.
+     Blank spot-on math uses 65%, the high end. Blank dip math shows no assumed dose
+     because 3% is only a minimum. AAFP: marketed cat products contain less than 0.1%.
+     Signs often start within a few hours but can be delayed up to 72 hours. */
+  var DEFAULT_SPOT_PCT = 65;
+  var ONSET = 'Signs often start within a few hours but can be delayed up to 72 hours.';
 
   var species = 'cat';
   segGroup([$('spDog'), $('spCat')], function (b) {
@@ -106,25 +97,25 @@
 
   var ACT_ER = { primary: false, tel: null, title: 'Go to the nearest emergency vet', sub: 'Bring the tube, box, or a photo of the label' };
   var ACT_VET = { primary: false, tel: null, title: 'Call or message your regular veterinarian', sub: 'If after hours, use one of the hotlines above first' };
-  var ACT_WATCH = { primary: false, tel: null, title: 'Monitor closely and keep poison control on speed dial', sub: 'Tremors, seizures, trouble walking, or heavy drooling warrant an emergency visit' };
+  var ACT_WATCH = { primary: false, tel: null, title: 'Monitor closely and keep poison control on speed dial', sub: 'Tremors, seizures, trouble walking, twitching, or heavy drooling warrant an emergency visit' };
 
   var COPY = {
     caution: {
       label: 'Contact Vet / Monitor Closely',
-      headline: 'This is not a safe result. Call and describe the product and signs.',
-      detail: 'Call your veterinarian or poison control. Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling after a permethrin product, and severe signs are less common in dogs than in cats. Watch for tremors, trouble walking, or seizures. Signs can take hours to appear.',
+      headline: 'Call and describe the product and any signs.',
+      detail: 'Call your veterinarian or poison control. ' + ONSET + ' Watch for twitching, tremors, trouble walking, or seizures.',
       actions: [ACT_ASPCA, ACT_PPH, ACT_WATCH]
     },
     urgent: {
       label: 'Urgent (Call Vet or Poison Control Now)',
       headline: 'This exposure needs a professional check now.',
-      detail: 'Call a veterinarian or poison control now. Do not wait for signs. Merck Veterinary Manual lists salivation, vomiting, hyperexcitability, tremors, seizures, weakness, and trouble breathing after pyrethroid poisoning.',
+      detail: 'Call a veterinarian or poison control now. Do not wait for signs. ' + ONSET,
       actions: [ACT_ASPCA, ACT_PPH, ACT_VET]
     },
     emergency: {
       label: 'Emergency (Go to an Emergency Vet Now)',
       headline: 'This permethrin exposure is treated as an emergency.',
-      detail: 'Go to an emergency vet now and call poison control on the way. ASPCA says permethrin should never be used on cats, and contact can cause lack of coordination, muscle tremors, and seizures. Boland and Angles found no link between the amount applied and how sick a cat became. Do not wait for symptoms. Signs can take 24 to 72 hours.',
+      detail: 'Go to an emergency vet now and call poison control on the way. Do not wait for symptoms. ' + ONSET + ' Merck lists salivation, vomiting, tremors, seizures, weakness, and trouble breathing after pyrethroid poisoning.',
       actions: [ACT_ASPCA, ACT_PPH, ACT_ER]
     }
   };
@@ -160,21 +151,22 @@
     } else {
       showError('amountError', false);
     }
+
+    var pctRaw = $('concInput').value;
+    var pctEntered = parseFloat(pctRaw);
+    var concBad = needsAmt && pctRaw !== '' && (!(pctEntered > 0) || pctEntered > 100);
+    ok = showError('concError', concBad) && ok;
     if (!ok) { $('resultsWrap').classList.remove('visible'); return; }
 
     var kg = state.weightUnit === 'lbs' ? w * 0.453592 : w;
     var lb = kg / 0.453592;
-    var pctEntered = parseFloat($('concInput').value);
     var pct = NaN;
     var pctNote = '';
-    if (pctEntered > 0) {
+    if (pctEntered > 0 && pctEntered <= 100) {
       pct = pctEntered;
     } else if (product === 'spot') {
       pct = DEFAULT_SPOT_PCT;
-      pctNote = ' Concentration was left blank, so this estimate uses 45%, the lower figure ASPCA APCC gives for dog permethrin spot-ons (45% or 65%). Check the label.';
-    } else if (product === 'dip') {
-      pct = DEFAULT_DIP_PCT;
-      pctNote = ' Concentration was left blank, so this estimate uses 3%, the low end of the 3% or more figure ASPCA APCC gives for dog permethrin dips. Check the label.';
+      pctNote = ' Concentration was left blank, so this estimate uses 65%, the high end of the 45% or 65% figures ASPCA APCC gives for dog permethrin spot-ons. Check the label.';
     }
 
     var extra = ' Weight used: ' + (Math.round(lb * 10) / 10) + ' lb (' + (Math.round(kg * 100) / 100) + ' kg).';
@@ -189,7 +181,9 @@
     } else if (ml > 0) {
       dose1 = 'Volume only';
       dose2 = ml + ' mL (percent not entered)';
-      extra += ' Enter the percent from the label if you have it. The urgency tier does not depend on a mg/kg cutoff, because none is published for dogs or cats.';
+      extra += product === 'dip'
+        ? ' ASPCA APCC says dog dips often contain 3% or more permethrin. That 3% figure is a minimum, so no assumed dose is shown. Enter the percent from the label if you have it.'
+        : ' Enter the percent from the label if you have it. The urgency tier does not depend on a mg/kg cutoff, because none is published for dogs or cats.';
     } else if (product === 'treated') {
       dose1 = 'Contact exposure';
       dose2 = 'Amount transferred unknown';
@@ -198,49 +192,96 @@
     }
 
     var concentrated = product === 'spot' || product === 'dip' || product === 'treated' || product === 'house' || product === 'unk';
+    var chewed = $('chewedTube') && $('chewedTube').checked;
+    var extraDose = $('extraDose') && $('extraDose').checked;
     var tier = 'caution';
+    var copy = COPY.caution;
 
-    if (signs === 'severe') {
+    if (signs === 'severe' || (species === 'cat' && signs === 'mild')) {
       tier = 'emergency';
-      extra += ' Tremors, seizures, or trouble walking need emergency care now.';
+      extra += species === 'cat' && signs === 'mild'
+        ? ' Twitching or drooling in a cat can be an early sign of permethrin poisoning.'
+        : ' Tremors, seizures, or trouble walking need emergency care now.';
     } else if (species === 'cat' && concentrated) {
       tier = 'emergency';
-      extra += ' For a cat, any exposure to a concentrated dog-labeled permethrin product, a household pyrethroid, a recently treated dog, or an unknown product is treated as an emergency. ASPCA APCC says dog spot-ons generally contain 45% or 65% permethrin. Meyer 1999, cited by Boland and Angles, describes 45 to 65% products.';
-    } else if (species === 'cat' && product === 'catprod') {
-      tier = signs === 'mild' ? 'urgent' : 'caution';
-      extra += ' A product labeled for cats is a different exposure from a dog spot-on. AAFP says marketed cat products contain less than 0.1% permethrin, while dog products are far more concentrated. This is still not a safe result. Call if the cat drools, hides, tremors, or seems unwell.';
-    } else if (species === 'dog' && (product === 'spot' || product === 'dip' || product === 'house' || product === 'unk') && (unknownAmt || ml > 0) && signs !== 'none') {
-      tier = 'urgent';
-      extra += ' Pet Poison Helpline says severe pyrethroid signs are less common in dogs, but drooling, twitching, or other signs still need a professional check.';
-    } else if (species === 'dog' && product === 'unk') {
-      tier = 'urgent';
-      extra += ' The product is unknown, so this calculator uses the more cautious urgent tier.';
-    } else if (species === 'dog' && (product === 'spot' || product === 'dip') && $('extraDose') && $('extraDose').checked) {
-      tier = 'urgent';
-      extra += ' An extra tube, the wrong size, or more than one flea product on the same dog needs a call now.';
-    } else if (species === 'dog') {
-      tier = signs === 'mild' ? 'urgent' : 'caution';
-      extra += ' A dog-labeled product used as the label directs is still not labeled safe here. Call if the dog twitches, drools, or seems unwell.';
-    }
-
-    if (species === 'cat' && signs === 'mild' && tier !== 'emergency') {
-      tier = 'urgent';
-    }
-    if (species === 'cat' && product === 'catprod' && signs === 'severe') {
+      extra += ' For a cat, any exposure to a concentrated dog-labeled permethrin product, a household pyrethroid, a recently treated dog, or an unknown product is treated as an emergency.';
+    } else if (species === 'cat' && product === 'catprod' && pctEntered >= 0.1) {
       tier = 'emergency';
+      extra += ' AAFP says marketed cat products contain less than 0.1% permethrin. A cat product at 0.1% or more is treated as an emergency.';
+    } else if (species === 'cat' && product === 'catprod' && chewed) {
+      tier = 'urgent';
+      extra += ' A cat that chewed or swallowed a flea tube needs a call now.';
+      copy = COPY.urgent;
+    } else if (species === 'cat' && product === 'catprod') {
+      tier = 'caution';
+      extra += ' AAFP says marketed cat products contain less than 0.1% permethrin. Call if the cat drools, twitches, hides, or seems unwell.';
+      copy = {
+        label: COPY.caution.label,
+        headline: 'A cat-labeled product still needs a call if anything seems off.',
+        detail: 'Call your veterinarian or poison control. ' + ONSET,
+        actions: COPY.caution.actions
+      };
+    } else if (species === 'dog' && chewed) {
+      tier = 'urgent';
+      extra += ' A dog that chewed or swallowed a flea tube needs a professional check now. The carrier liquid can also cause stomach upset.';
+      copy = {
+        label: COPY.urgent.label,
+        headline: 'A chewed or swallowed flea tube needs a call now.',
+        detail: COPY.urgent.detail,
+        actions: COPY.urgent.actions
+      };
+    } else if (species === 'dog' && product === 'house') {
+      tier = 'urgent';
+      extra += ' A dog exposed to a household or yard pyrethroid spray needs a call now. Keep the label ready.';
+      copy = {
+        label: COPY.urgent.label,
+        headline: 'Household or yard spray exposure needs a call now.',
+        detail: COPY.urgent.detail,
+        actions: COPY.urgent.actions
+      };
+    } else if (species === 'dog' && product === 'catprod') {
+      tier = 'urgent';
+      extra += ' Pet Poison Helpline says dogs exposed to cat flea products can drool, vomit, or have diarrhea. Call now.';
+      copy = {
+        label: COPY.urgent.label,
+        headline: 'A dog that got a cat-labeled flea product needs a call now.',
+        detail: COPY.urgent.detail,
+        actions: COPY.urgent.actions
+      };
+    } else if (species === 'dog' && (product === 'unk' || product === 'treated' || extraDose || signs === 'mild')) {
+      tier = 'urgent';
+      extra += product === 'unk'
+        ? ' The product is unknown, so this calculator uses the urgent tier.'
+        : (product === 'treated'
+          ? ' Contact with another pet treated with a concentrated flea product needs a call now.'
+          : (extraDose
+            ? ' An extra tube, the wrong size, or more than one flea product on the same dog needs a call now.'
+            : ' Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling. Those signs still need a professional check.'));
+    } else if (species === 'dog') {
+      tier = 'caution';
+      extra += ' Pet Poison Helpline says severe pyrethroid signs are less common in dogs than in cats. Call if the dog twitches, drools, or seems unwell.';
+      copy = {
+        label: COPY.caution.label,
+        headline: 'Call and describe the dog product and any signs.',
+        detail: 'Call your veterinarian or poison control. Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling after a permethrin product. ' + ONSET,
+        actions: COPY.caution.actions
+      };
     }
 
-    extra += ' Merck Veterinary Manual: there is no specific antidote. Do not make your pet vomit unless a veterinarian or poison control tells you to. If the pet is not having tremors, poison control may advise a bath with liquid dish soap. If the pet is tremoring or seizing, go to the vet first.';
-    extra += ' This calculator never labels a result as safe.';
+    extra += ' Merck Veterinary Manual: there is no specific antidote. Do not make your pet vomit unless a veterinarian or poison control tells you to. Poison control may advise a bath. Do not bathe a pet that is tremoring or seizing unless they tell you to.';
 
-    var copy = COPY[tier];
-    if (species === 'cat' && concentrated && signs !== 'severe') {
-      copy = {
-        label: COPY.emergency.label,
-        headline: 'Any concentrated permethrin exposure in a cat is an emergency.',
-        detail: COPY.emergency.detail,
-        actions: COPY.emergency.actions
-      };
+    if (tier === 'emergency') {
+      copy = COPY.emergency;
+      if (species === 'cat' && concentrated) {
+        copy = {
+          label: COPY.emergency.label,
+          headline: 'Any concentrated permethrin exposure in a cat is an emergency.',
+          detail: 'Go to an emergency vet now and call poison control on the way. ASPCA says permethrin should never be used on cats. Boland and Angles found no link between the amount applied and how sick a cat became. Do not wait for symptoms. ' + ONSET,
+          actions: COPY.emergency.actions
+        };
+      }
+    } else if (tier === 'urgent' && copy === COPY.caution) {
+      copy = COPY.urgent;
     }
     render(tier, copy, extra.trim(), dose1, dose2);
   });

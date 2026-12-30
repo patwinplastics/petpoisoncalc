@@ -127,7 +127,7 @@ Created with an AI image generator for PetPoisonCalc. Infographics use the site 
 
 | File | Used on | What it shows |
 |---|---|---|
-| assets/img/infographic-permethrin-{600,1200}.webp | calculators/permethrin.html | Infographic: dog spot-on on a cat is an emergency; contact with a treated dog is an emergency |
+| assets/img/infographic-permethrin-{600,1200}.webp | calculators/permethrin.html | Infographic: dog spot-on on a cat is an emergency; a cat near a treated dog is an emergency; dog exposures that need a call |
 | assets/img/guide-permethrin-{600,1200}.webp | guides/cat-permethrin-poisoning.html | Infographic: permethrin signs, what to do, and the cat risk |
 | assets/img/card-permethrin-160.webp | Homepage calculator card | Two unlabeled flea spot-on pipettes and a drop of liquid |
 | assets/img/photo-permethrin-cat-tubes-{600,1200}.webp | calculators/permethrin.html | A tabby cat on a bathroom counter beside unlabeled flea pipettes |

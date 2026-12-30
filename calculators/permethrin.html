@@ -92,7 +92,7 @@
       "name": "Is permethrin toxic to cats?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. ASPCA says permethrin should never be used on cats. Dog flea spot-ons generally contain 45% or 65% permethrin. Any exposure of a cat to a concentrated dog-labeled product is an emergency here. Signs can include tremors, drooling, and seizures, and they can take 24 to 72 hours to appear."
+        "text": "Yes. ASPCA says permethrin should never be used on cats. Dog flea spot-ons generally contain 45% or 65% permethrin. Any exposure of a cat to a concentrated dog-labeled product is an emergency here. Signs can include tremors, drooling, and seizures. Signs often start within a few hours but can be delayed up to 72 hours."
       }
     },
     {
@@ -100,7 +100,7 @@
       "name": "Can a cat be poisoned by grooming a dog treated with flea drops?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. ASPCA Animal Poison Control reports cats developing permethrin toxicosis after sleeping near or grooming a dog recently treated with a permethrin spot-on. Keep cats away until the product is dry, and treat contact as an emergency."
+        "text": "Yes. ASPCA Animal Poison Control reports cats developing permethrin toxicosis after sleeping near or grooming a dog recently treated with a permethrin spot-on. Keep cats away for as long as the label says, and treat contact as an emergency."
       }
     },
     {
@@ -108,7 +108,7 @@
       "name": "Is permethrin toxic to dogs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dogs can use some permethrin products labeled for dogs, but that is not a safe result on this site. Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling. Extra doses, the wrong size, a chewed tube, or tremors and seizures need a call now. No dog or cat mg/kg cutoff is published by Merck, ASPCA, or Pet Poison Helpline."
+        "text": "Some permethrin products are labeled for dogs. Pet Poison Helpline says dogs more often show a tingling feeling, scratching, or drooling. Extra doses, the wrong size, a chewed tube, household spray, a cat-labeled product, or tremors and seizures need a call now. No dog or cat mg/kg cutoff is published by Merck, ASPCA, or Pet Poison Helpline."
       }
     }
   ]
@@ -184,8 +184,8 @@
         <div class="no-safe-dose" role="alert">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
           <div>
-            <strong>Any concentrated dog-labeled permethrin on a cat is an emergency. This calculator never labels a dose as safe.</strong>
-            <p>Merck, ASPCA, Pet Poison Helpline, and Boland and Angles do not publish a mg/kg cutoff for cats or dogs. Boland and Angles found no link between the amount applied and how sick a cat became. Because that number is missing, this page uses product type and exposure. If you are unsure, the result is Emergency.</p>
+            <strong>Any concentrated dog-labeled permethrin on a cat is an emergency.</strong>
+            <p>No mg/kg cutoff is published, so this page uses product type and exposure. If you are unsure, the result is Emergency.</p>
           </div>
         </div>
       </header>
@@ -253,7 +253,8 @@
                   <span class="unit-suffix">%</span>
                 </div>
               </div>
-              <p class="field-hint">If you leave this blank for a dog spot-on, the math uses 45%, the lower ASPCA figure. Dog dips use 3%. Check the label.</p>
+              <p class="field-hint">If you leave this blank for a dog spot-on, the math uses 65%, the high end of the ASPCA figures. A blank dip shows no assumed dose, because 3% is only a minimum. Enter a percent from 0.1 to 100.</p>
+              <p class="error-msg" id="concError">Enter a permethrin percent greater than 0 and not above 100, or leave it blank.</p>
             </div>
 
             <div class="field-group">
@@ -267,6 +268,7 @@
 
             <div class="field-group">
               <label class="field-hint" style="display:flex; gap: var(--space-2); align-items:center; cursor:pointer;"><input type="checkbox" id="extraDose" /> Extra tube, wrong size, or more than one flea product</label>
+              <label class="field-hint" style="display:flex; gap: var(--space-2); align-items:center; cursor:pointer;"><input type="checkbox" id="chewedTube" /> Chewed or swallowed a tube</label>
             </div>
 
             <p class="error-msg" id="amountError">Enter an amount greater than 0, or leave the amount blank.</p>
@@ -305,7 +307,7 @@
         </figure>
 
         <figure class="guide-photo">
-          <img src="../assets/img/infographic-permethrin-1200.webp" srcset="../assets/img/infographic-permethrin-600.webp 600w, ../assets/img/infographic-permethrin-1200.webp 1200w" sizes="(min-width: 800px) 760px, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Infographic with cartoon beagle and tabby: dog spot-on on a cat is an emergency. A cat that groomed a treated dog is an emergency. Signs can take 24 to 72 hours. A dog that used a labeled product still needs a call if it twitches or drools." />
+          <img src="../assets/img/infographic-permethrin-1200.webp" srcset="../assets/img/infographic-permethrin-600.webp 600w, ../assets/img/infographic-permethrin-1200.webp 1200w" sizes="(min-width: 800px) 760px, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Infographic: dog spot-on on a cat is an emergency. A cat near a treated dog is an emergency. Separate cats for as long as the label says. Household spray, a chewed tube, or twitching needs a call. ASPCA (888) 426-4435." />
           <figcaption>Permethrin exposures and what to do. Illustration by PetPoisonCalc. Not a substitute for a call to your vet or poison control.</figcaption>
         </figure>
 
@@ -354,16 +356,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
             Published Figures Behind These Estimates
           </h2>
-          <p class="section-intro">These figures come from Merck Veterinary Manual, ASPCA, Pet Poison Helpline, and peer-reviewed papers. They are not a line between safe and dangerous. This calculator never uses a safe tier.</p>
+          <p class="section-intro">These figures come from Merck Veterinary Manual, ASPCA, Pet Poison Helpline, and peer-reviewed papers. They are published reports, not a home treatment plan.</p>
           <div class="ref-table-wrap">
             <table class="ref-table">
               <thead><tr><th>Exposure</th><th>What has been reported</th></tr></thead>
               <tbody>
                 <tr><td class="hl">Dog spot-on on a cat</td><td>ASPCA APCC: dog spot-ons generally contain 45% or 65% permethrin. Meyer 1999, cited by Boland and Angles, describes 45 to 65% products. Any amount is an emergency here.</td></tr>
-                <tr><td class="hl">Cat groomed a treated dog</td><td>ASPCA APCC: cats have developed tremors and seizures after sleeping near or grooming a recently treated dog. Signs may take 24 to 72 hours.</td></tr>
-                <tr><td class="hl">Amount vs severity in cats</td><td>Boland and Angles, 42 cats: no reported correlation between the amount applied and severity. Feline LD50 was not determined. Eight cases used less than a full tube.</td></tr>
-                <tr><td class="hl">1 mL of 45% permethrin</td><td>About 450 mg permethrin. For a 10 lb (4.5 kg) cat that is about 99 mg/kg (45 mg/lb). Shown for math only. Any concentrated exposure in a cat is an emergency.</td></tr>
-                <tr><td class="hl">Dogs</td><td>Pet Poison Helpline: severe signs are rarely seen in dogs. Dogs more often show paresthesia, scratching, or drooling. Still call. This is not a safe tier.</td></tr>
+                <tr><td class="hl">Cat groomed a treated dog</td><td>ASPCA APCC: cats have developed tremors and seizures after sleeping near or grooming a recently treated dog. Signs often start within a few hours but can be delayed up to 72 hours.</td></tr>
+                <tr><td class="hl">Amount vs severity in cats</td><td>Boland and Angles, 42 cats: no reported correlation between the amount applied and severity. Eight cases used less than a full tube.</td></tr>
+                <tr><td class="hl">1 mL of 65% permethrin</td><td>About 650 mg permethrin. For a 10 lb (4.5 kg) cat that is about 143 mg/kg (65 mg/lb). Shown for math only. Blank spot-on math uses this 65% high end.</td></tr>
+                <tr><td class="hl">Dogs</td><td>Pet Poison Helpline: severe signs are rarely seen in dogs. Dogs more often show paresthesia, scratching, or drooling. Household spray, a cat-labeled product, or a chewed tube still needs a call.</td></tr>
               </tbody>
             </table>
           </div>
@@ -378,7 +380,7 @@
           <h3>Can a cat be poisoned by grooming a dog treated with flea drops?</h3>
           <p>Yes. ASPCA Animal Poison Control reports cats developing permethrin toxicosis after sleeping near or grooming a dog recently treated with a permethrin spot-on. Treat that contact as an emergency.</p>
           <h3>Is permethrin toxic to dogs?</h3>
-          <p>Some permethrin products are labeled for dogs. That is not a safe result here. Extra doses, a chewed tube, or tremors and seizures need a call now. No dog or cat mg/kg cutoff is published by Merck, ASPCA, or Pet Poison Helpline.</p>
+          <p>Some permethrin products are labeled for dogs. Extra doses, a chewed tube, household spray, a cat-labeled product, or tremors and seizures need a call now. No dog or cat mg/kg cutoff is published by Merck, ASPCA, or Pet Poison Helpline.</p>
         </div>
       </section>
 
@@ -482,6 +484,6 @@
 <script src="../assets/pet-profiles.js?v=2026102201" defer></script>
 <script src="../assets/weight-helper.js?v=2026122301" defer></script>
 <script src="../assets/multi-check.js?v=2026123001" defer></script>
-<script src="./permethrin.js?v=2026123001"></script>
+<script src="./permethrin.js?v=2026123003"></script>
 </body>
 </html>
