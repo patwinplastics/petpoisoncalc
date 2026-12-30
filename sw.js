@@ -6,10 +6,11 @@
    Strategy: network first (so medical content is always the latest when online), falling back
    to the saved copy when the network fails or takes longer than a few seconds. */
 'use strict';
-var VERSION = 'ppc-2026122803';
+var VERSION = 'ppc-2026123004';
 var PRECACHE = [
   '/',
   '/guides/index.html',
+  '/guides/july-4th-summer-pet-hazards.html',
   '/pages/poison-proofing-checklist.html',
   '/assets/img/photo-checklist-kitchen-600.webp',
   '/assets/img/photo-checklist-kitchen-1200.webp',
@@ -173,6 +174,20 @@ var PRECACHE = [
   '/assets/img/infographic-nutmeg-symptoms-1200.webp',
   '/assets/img/infographic-cinnamon-symptoms-600.webp',
   '/assets/img/infographic-cinnamon-symptoms-1200.webp',
+  '/assets/img/guide-july4th-600.webp',
+  '/assets/img/guide-july4th-1200.webp',
+  '/assets/img/photo-july4th-dog-bbq-600.webp',
+  '/assets/img/photo-july4th-dog-bbq-1200.webp',
+  '/assets/img/photo-july4th-cat-glow-600.webp',
+  '/assets/img/photo-july4th-cat-glow-1200.webp',
+  '/assets/img/photo-july4th-dog-pond-600.webp',
+  '/assets/img/photo-july4th-dog-pond-1200.webp',
+  '/assets/img/photo-july4th-dog-sunscreen-600.webp',
+  '/assets/img/photo-july4th-dog-sunscreen-1200.webp',
+  '/assets/img/infographic-july4th-hazards-600.webp',
+  '/assets/img/infographic-july4th-hazards-1200.webp',
+  '/assets/img/infographic-july4th-symptoms-600.webp',
+  '/assets/img/infographic-july4th-symptoms-1200.webp',
   '/assets/img/card-onion-160.webp',
   '/assets/img/card-macadamia-160.webp',
   '/assets/img/card-thc-160.webp',

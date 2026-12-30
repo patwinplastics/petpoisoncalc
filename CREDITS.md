@@ -120,3 +120,17 @@ Created with an AI image generator for PetPoisonCalc. Infographics use the site 
 | assets/img/photo-cinnamon-cat-oil-{600,1200}.webp | guides/dog-ate-cinnamon.html | A tabby cat beside cinnamon oil and a cinnamon roll |
 | assets/img/infographic-nutmeg-symptoms-{600,1200}.webp | guides/dog-ate-nutmeg.html | Nutmeg symptoms and what to do |
 | assets/img/infographic-cinnamon-symptoms-{600,1200}.webp | guides/dog-ate-cinnamon.html | Cinnamon symptoms and what to do |
+
+### Generated July 4th and summer images (December 30, 2026)
+
+Created with an AI image generator for PetPoisonCalc. Infographics use the site cartoon beagle and tabby mascots.
+
+| File | Used on | What it shows |
+|---|---|---|
+| assets/img/guide-july4th-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle and tabby on a summer lawn with a picnic blanket, cooler, citronella torch, and fertilizer bag |
+| assets/img/photo-july4th-dog-bbq-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle beside a picnic table with corn, grapes, onion, a skewer, beer, and dessert |
+| assets/img/photo-july4th-cat-glow-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A tabby cat batting a glow stick on a patio at dusk |
+| assets/img/photo-july4th-dog-pond-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle at a pond with green algae scum |
+| assets/img/photo-july4th-dog-sunscreen-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle on a poolside chair beside unlabeled sunscreen and spray bottles |
+| assets/img/infographic-july4th-hazards-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Hand-built infographic of six summer hazards and what to do, with the site mascots |
+| assets/img/infographic-july4th-symptoms-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Hand-built infographic of summer symptoms and next steps, with the site mascots |
