@@ -132,5 +132,5 @@ Created with an AI image generator for PetPoisonCalc. Infographics use the site 
 | assets/img/photo-july4th-cat-glow-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A tabby cat batting a glow stick on a patio at dusk |
 | assets/img/photo-july4th-dog-pond-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle at a pond with green algae scum |
 | assets/img/photo-july4th-dog-sunscreen-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | A beagle on a poolside chair beside unlabeled sunscreen and spray bottles |
-| assets/img/infographic-july4th-hazards-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Cartoon infographic of July 4th and summer hazards |
-| assets/img/infographic-july4th-symptoms-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Cartoon infographic of summer symptoms and what to do |
+| assets/img/infographic-july4th-hazards-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Hand-built infographic of six summer hazards and what to do, with the site mascots |
+| assets/img/infographic-july4th-symptoms-{600,1200}.webp | guides/july-4th-summer-pet-hazards.html | Hand-built infographic of summer symptoms and next steps, with the site mascots |
